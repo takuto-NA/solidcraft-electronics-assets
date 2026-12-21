@@ -1,0 +1,16 @@
+{
+  "entry": "pins",
+  "params": {
+    "asset_id": "espressif-esp32-devkitc-v4"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "pin_count": 38
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

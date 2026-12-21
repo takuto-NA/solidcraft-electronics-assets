@@ -1,0 +1,17 @@
+{
+  "entry": "mounting",
+  "params": {
+    "asset_id": "m5stack-dial"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hole_count": 1,
+        "margin_mm": 0
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

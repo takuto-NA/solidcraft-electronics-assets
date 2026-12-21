@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "espressif-esp32-devkitc-v4",
+      "manufacturer": "Espressif",
+      "name": "Espressif ESP32-DevKitC V4 (WROOM-32 family)",
+      "aliases": [
+        "esp32",
+        "devkitc v4 esp32-wroom esp32 devkit",
+        "esp32 devkit",
+        "espressif"
+      ],
+      "title_size": "27.94 x 48.26 mm PCB",
+      "hint": "27.94 x 48.26 PCB; 19 contacts per row at 2.54 pitch, 25.40 between rows. Antenna overhang 6.04. No mounting holes in this board drawing. Header and USB heights are provisional.",
+      "frame": "PCB lower-left viewed from component side; underside Z=0, antenna +Y and USB -Y. Selected WROOM module version, male pin header envelope.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+          "locator": "Manufacturer dimension view, no PCB thickness or connector height labels."
+        },
+        {
+          "id": "module",
+          "url": "https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf#page=40",
+          "locator": "Espressif module physical dimensions, WROOM antenna version."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+          "locator": "Board revision and pin rows."
+        }
+      ],
+      "parts": [
+        {
+          "name": "PCB",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            27.94,
+            48.26,
+            1.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Published outline dimensions, radius estimated from outline."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "PCB thickness 1.6 mm provisional; only top view."
+          },
+          "radius_mm": 1
+        },
+        {
+          "name": "Module substrate and antenna",
+          "shape": "box",
+          "min_mm": [
+            4.970000000000001,
+            28.799999999999997,
+            1.6
+          ],
+          "max_mm": [
+            22.97,
+            54.3,
+            2.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "18 mm module width; antenna overhang 6.04 printed. Module longitudinal length from module data sheet."
+          },
+          "z": {
+            "source": "module",
+            "basis": "published",
+            "detail": "0.8 mm module substrate"
+          }
+        },
+        {
+          "name": "Module shield envelope",
+          "shape": "box",
+          "min_mm": [
+            5.970000000000001,
+            29.599999999999998,
+            2.4
+          ],
+          "max_mm": [
+            21.97,
+            48.099999999999994,
+            4.7
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Shield portion estimated from WROOM outline; antenna region remains thin."
+          },
+          "z": {
+            "source": "module",
+            "basis": "published",
+            "detail": "Module total thickness 3.1 mm nominal; shield above 0.8 substrate."
+          }
+        },
+        {
+          "name": "Left male header envelope",
+          "shape": "box",
+          "min_mm": [
+            -0.030000000000000027,
+            0.020000000000000018,
+            1.6
+          ],
+          "max_mm": [
+            2.51,
+            48.28,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "25.40 row spacing, 1.30 right inset, 1.29 from lower end, 2.54 pitch; 19 contacts per row. Left x derived 27.94-1.30-25.40=1.24. No drill diameter label."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "8.5 mm above PCB assumed for installed male header. Female or bare board variants differ."
+          }
+        },
+        {
+          "name": "Right male header envelope",
+          "shape": "box",
+          "min_mm": [
+            25.37,
+            0.020000000000000018,
+            1.6
+          ],
+          "max_mm": [
+            27.91,
+            48.28,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "25.40 row spacing, 1.30 right inset, 1.29 from lower end, 2.54 pitch; 19 contacts per row. Left x derived 27.94-1.30-25.40=1.24. No drill diameter label."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "8.5 mm above PCB assumed."
+          }
+        },
+        {
+          "name": "Left underside pin tails",
+          "shape": "box",
+          "min_mm": [
+            0.74,
+            0.79,
+            -3
+          ],
+          "max_mm": [
+            1.74,
+            47.51,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "25.40 row spacing, 1.30 right inset, 1.29 from lower end, 2.54 pitch; 19 contacts per row. Left x derived 27.94-1.30-25.40=1.24. No drill diameter label."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3 mm tail preview; soldering/header variants differ."
+          }
+        },
+        {
+          "name": "Right underside pin tails",
+          "shape": "box",
+          "min_mm": [
+            26.14,
+            0.79,
+            -3
+          ],
+          "max_mm": [
+            27.14,
+            47.51,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "25.40 row spacing, 1.30 right inset, 1.29 from lower end, 2.54 pitch; 19 contacts per row. Left x derived 27.94-1.30-25.40=1.24. No drill diameter label."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3 mm tail preview."
+          }
+        },
+        {
+          "name": "Micro-USB connector",
+          "shape": "box",
+          "min_mm": [
+            10.1,
+            -0.9,
+            1.6
+          ],
+          "max_mm": [
+            17.8,
+            5.8,
+            4.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "V4 dimension drawing calibrated against 27.94 x 48.26, x=940..1628, y=453..1642 (220 dpi)."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3.2 mm shell height estimate."
+          }
+        },
+        {
+          "name": "EN button",
+          "shape": "box",
+          "min_mm": [
+            4.4,
+            1.8,
+            1.6
+          ],
+          "max_mm": [
+            7.7,
+            6,
+            3.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "V4 dimension drawing calibrated against 27.94 x 48.26, x=940..1628, y=453..1642 (220 dpi)."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.2 mm tactile switch height preview."
+          }
+        },
+        {
+          "name": "BOOT button",
+          "shape": "box",
+          "min_mm": [
+            20.4,
+            1.8,
+            1.6
+          ],
+          "max_mm": [
+            23.7,
+            6,
+            3.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "V4 dimension drawing calibrated against 27.94 x 48.26, x=940..1628, y=453..1642 (220 dpi)."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.2 mm tactile switch height preview."
+          }
+        }
+      ],
+      "holes": [],
+      "ports": [
+        {
+          "name": "Micro-USB access",
+          "axis": "-y",
+          "plane_mm": -0.9,
+          "min_uv_mm": [
+            10.1,
+            1.6
+          ],
+          "max_uv_mm": [
+            17.8,
+            4.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Centered end connector silhouette; Z height provisional."
+          }
+        }
+      ],
+      "pins": [
+        {
+          "name": "Left pin row",
+          "start_mm": [
+            1.24,
+            1.29
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 19,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "25.40 row spacing, 1.30 right inset, 1.29 from lower end, 2.54 pitch; 19 contacts per row. Left x derived 27.94-1.30-25.40=1.24. No drill diameter label."
+          }
+        },
+        {
+          "name": "Right pin row",
+          "start_mm": [
+            26.64,
+            1.29
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 19,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "25.40 row spacing, 1.30 right inset, 1.29 from lower end, 2.54 pitch; 19 contacts per row. Left x derived 27.94-1.30-25.40=1.24. No drill diameter label."
+          }
+        }
+      ],
+      "notes": [
+        "Official Espressif board version only. Generic clone boards differ dramatically in outline and connector positioning.",
+        "Header and USB heights, antenna stack, button Z and board thickness are estimates/assumptions. Mounting bores are absent from these drawings; electrical pin centers are a separate sketch."
+      ]
+    },
+    {
+      "id": "espressif-esp32-s3-devkitc-1-v1-1",
+      "manufacturer": "Espressif",
+      "name": "Espressif ESP32-S3-DevKitC-1 v1.1 (WROOM-1)",
+      "aliases": [
+        "esp32",
+        "esp32s3 esp32-s3 v1.1",
+        "esp32 devkit",
+        "espressif"
+      ],
+      "title_size": "25.4 x 62.74 mm PCB",
+      "hint": "25.4 x 62.74 PCB; 22 contacts per row at 2.54 pitch, 22.86 between rows. Antenna overhang ≈6.3. No mounting holes in this board drawing. Header and USB heights are provisional.",
+      "frame": "PCB lower-left viewed from component side; underside Z=0, antenna +Y and USB -Y. Selected WROOM module version, male pin header envelope.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://dl.espressif.com/dl/schematics/PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf#page=3",
+          "locator": "Manufacturer dimension view, no PCB thickness or connector height labels."
+        },
+        {
+          "id": "module",
+          "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+          "locator": "Espressif module physical dimensions, WROOM antenna version."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/v5.0.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html",
+          "locator": "Board revision and pin rows."
+        }
+      ],
+      "parts": [
+        {
+          "name": "PCB",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            25.4,
+            62.74,
+            1.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Published outline dimensions, radius estimated from outline."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "PCB thickness 1.6 mm provisional; only top view."
+          },
+          "radius_mm": 0.6
+        },
+        {
+          "name": "Module substrate and antenna",
+          "shape": "box",
+          "min_mm": [
+            3.6999999999999993,
+            43.540000000000006,
+            1.6
+          ],
+          "max_mm": [
+            21.7,
+            69.04,
+            2.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "18 mm module width; antenna overhang ≈6.3 scaled from drawing. Module longitudinal length from module data sheet."
+          },
+          "z": {
+            "source": "module",
+            "basis": "published",
+            "detail": "0.8 mm module substrate"
+          }
+        },
+        {
+          "name": "Module shield envelope",
+          "shape": "box",
+          "min_mm": [
+            4.699999999999999,
+            44.34,
+            2.4
+          ],
+          "max_mm": [
+            20.7,
+            62.84,
+            4.7
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Shield portion estimated from WROOM outline; antenna region remains thin."
+          },
+          "z": {
+            "source": "module",
+            "basis": "published",
+            "detail": "Module total thickness 3.1 mm nominal; shield above 0.8 substrate."
+          }
+        },
+        {
+          "name": "Left male header envelope",
+          "shape": "box",
+          "min_mm": [
+            0,
+            6.73,
+            1.6
+          ],
+          "max_mm": [
+            2.54,
+            62.61000000000001,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "1.27 lateral inset each side, 8.00 from lower edge and 2.54 pitch, 22 contacts per row."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "8.5 mm above PCB assumed for installed male header. Female or bare board variants differ."
+          }
+        },
+        {
+          "name": "Right male header envelope",
+          "shape": "box",
+          "min_mm": [
+            22.86,
+            6.73,
+            1.6
+          ],
+          "max_mm": [
+            25.4,
+            62.61000000000001,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "1.27 lateral inset each side, 8.00 from lower edge and 2.54 pitch, 22 contacts per row."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "8.5 mm above PCB assumed."
+          }
+        },
+        {
+          "name": "Left underside pin tails",
+          "shape": "box",
+          "min_mm": [
+            0.77,
+            7.5,
+            -3
+          ],
+          "max_mm": [
+            1.77,
+            61.84,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "1.27 lateral inset each side, 8.00 from lower edge and 2.54 pitch, 22 contacts per row."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3 mm tail preview; soldering/header variants differ."
+          }
+        },
+        {
+          "name": "Right underside pin tails",
+          "shape": "box",
+          "min_mm": [
+            23.63,
+            7.5,
+            -3
+          ],
+          "max_mm": [
+            24.63,
+            61.84,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "1.27 lateral inset each side, 8.00 from lower edge and 2.54 pitch, 22 contacts per row."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3 mm tail preview."
+          }
+        },
+        {
+          "name": "UART Micro-USB",
+          "shape": "box",
+          "min_mm": [
+            2,
+            -0.9,
+            1.6
+          ],
+          "max_mm": [
+            10.1,
+            5.8,
+            4.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "V1.1 front view p.3 calibrated against 25.4 x 62.74, x=514..1196, y=384..2072 (220 dpi)."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Micro-USB shell height 3.2 mm provisional."
+          }
+        },
+        {
+          "name": "USB Micro-USB",
+          "shape": "box",
+          "min_mm": [
+            15.4,
+            -0.9,
+            1.6
+          ],
+          "max_mm": [
+            23.5,
+            5.8,
+            4.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "V1.1 front view p.3 calibrated against 25.4 x 62.74, x=514..1196, y=384..2072 (220 dpi)."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Micro-USB shell height 3.2 mm provisional."
+          }
+        },
+        {
+          "name": "BOOT button",
+          "shape": "box",
+          "min_mm": [
+            5.4,
+            12.3,
+            1.6
+          ],
+          "max_mm": [
+            9.7,
+            15.6,
+            3.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "V1.1 front view p.3 calibrated against 25.4 x 62.74, x=514..1196, y=384..2072 (220 dpi)."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.2 mm tactile switch height preview."
+          }
+        },
+        {
+          "name": "RESET button",
+          "shape": "box",
+          "min_mm": [
+            15.8,
+            12.3,
+            1.6
+          ],
+          "max_mm": [
+            20,
+            15.6,
+            3.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "V1.1 front view p.3 calibrated against 25.4 x 62.74, x=514..1196, y=384..2072 (220 dpi)."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.2 mm tactile switch height preview."
+          }
+        }
+      ],
+      "holes": [],
+      "ports": [
+        {
+          "name": "UART Micro-USB access",
+          "axis": "-y",
+          "plane_mm": -0.9,
+          "min_uv_mm": [
+            2,
+            1.6
+          ],
+          "max_uv_mm": [
+            10.1,
+            4.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Outer USB shell rectangle; Z is 3.2 mm planning height."
+          }
+        },
+        {
+          "name": "USB Micro-USB access",
+          "axis": "-y",
+          "plane_mm": -0.9,
+          "min_uv_mm": [
+            15.4,
+            1.6
+          ],
+          "max_uv_mm": [
+            23.5,
+            4.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Outer USB shell rectangle; Z is 3.2 mm planning height."
+          }
+        }
+      ],
+      "pins": [
+        {
+          "name": "Left pin row",
+          "start_mm": [
+            1.27,
+            8
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 22,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "1.27 lateral inset each side, 8.00 from lower edge and 2.54 pitch, 22 contacts per row."
+          }
+        },
+        {
+          "name": "Right pin row",
+          "start_mm": [
+            24.13,
+            8
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 22,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "1.27 lateral inset each side, 8.00 from lower edge and 2.54 pitch, 22 contacts per row."
+          }
+        }
+      ],
+      "notes": [
+        "Official Espressif board version only. Generic clone boards differ dramatically in outline and connector positioning.",
+        "Header and USB heights, antenna stack, button Z and board thickness are estimates/assumptions. Mounting bores are absent from these drawings; electrical pin centers are a separate sketch."
+      ]
+    },
+    {
+      "id": "espressif-esp32-wroom-32e",
+      "manufacturer": "Espressif",
+      "name": "Espressif ESP32-WROOM-32E module",
+      "aliases": [
+        "esp32",
+        "wroom32e",
+        "wroom 32e",
+        "ESP32-WROOM-32E",
+        "esp32 module"
+      ],
+      "title_size": "18 x 25.5 x 3.1 mm",
+      "hint": "18 x 25.5 x 3.1 (±0.15 each); module substrate 0.8; PCB antenna region ≈6.19. SMD module only, no mechanical fixing hole.",
+      "frame": "Module underside Z=0; left lower corner; antenna +Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf#page=40",
+          "locator": "Datasheet Physical Dimensions Fig.10."
+        },
+        {
+          "id": "product",
+          "url": "https://www.espressif.com/en/products/modules/esp32/wroom-32",
+          "locator": "Module list with envelope sizes."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Module substrate and antenna",
+          "shape": "box",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            18,
+            25.5,
+            0.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "18 x 25.5 ±0.15."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "0.8 substrate callout."
+          }
+        },
+        {
+          "name": "Shield envelope",
+          "shape": "box",
+          "min_mm": [
+            1.1,
+            0.8,
+            0.8
+          ],
+          "max_mm": [
+            16.9,
+            19.31,
+            3.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Shield area bounded by illustrated main body; width approx 15.8, antenna strip 6.19."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Overall 3.1 ±0.15."
+          }
+        }
+      ],
+      "holes": [],
+      "ports": [],
+      "pins": [],
+      "notes": [
+        "Castellations, pads and shield fillets are not reproduced. Use the official PCB land pattern for electronics layout."
+      ]
+    }
+  ],
+  "assemblies": []
+}

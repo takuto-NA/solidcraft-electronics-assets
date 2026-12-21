@@ -1,0 +1,17 @@
+{
+  "entry": "mounting",
+  "params": {
+    "asset_id": "m5stack-unit-angle-u005"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hole_count": 2,
+        "margin_mm": 0
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

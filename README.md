@@ -1,0 +1,92 @@
+# Electronics Assets for SolidCraft
+
+An offline, data-driven plugin for designing enclosures, brackets and panels around development boards and electronic modules.
+
+**Download** [electronics-assets-0.1.0.zip](https://github.com/takuto-NA/solidcraft-electronics-assets/releases/download/v0.1.0/electronics-assets-0.1.0.zip) · [Catalog and source evidence](docs/catalog.md) · [日本語](#日本語)
+
+## What you can insert
+
+- Native SolidCraft models with PCB/enclosure outlines, modeled through bores, protruding connectors, shields, buttons and other large components. Reference sketches mark connector faces and nominal mounting locations on the model itself.
+- Mounting or panel-cutout sketches, including nominal thread locations and clearance-land construction circles when documented.
+- Connector opening sketches or separate straight access volumes. Enter the plug/cable travel and extra side clearance you need.
+- Header pin-position sketches with drill circles when a diameter is published.
+- Raspberry Pi 4 with the official PoE HAT or PoE+ HAT. Adjust the gap between boards, fan/screw height and transformer height. Four standoffs align to the base board mounting pattern.
+
+Every inserted component retains its source record and settings in the design. Geometry uses ordinary SolidCraft features, so it stays editable after the plugin is removed.
+
+## Supported products
+
+| Family | References |
+|---|---|
+| Raspberry Pi | 4 Model B, 5, Pico Rev3, PoE HAT, PoE+ HAT, Pi 4 + both HAT variants |
+| Espressif | ESP32-DevKitC V4 (WROOM), ESP32-S3-DevKitC-1 v1.1 (WROOM-1), ESP32-WROOM-32E |
+| M5Stack | Dial K130, Dial v1.1, ATOM Lite, ATOM Matrix, AtomS3, AtomS3-Lite, Core2 v1.1, Basic v2.6, StickC Plus2, Unit Angle U005 |
+
+For the exact revision, dimensions and omissions of each reference, see [the catalog](docs/catalog.md).
+
+## Reference models
+
+These previews were rendered from the generated SolidCraft bodies and sketches.
+
+| Pi 4 + PoE HAT | Pi 4 + PoE+ HAT |
+|---|---|
+| ![Pi 4 with original PoE HAT](docs/images/pi4-poe.png) | ![Pi 4 with PoE+ HAT](docs/images/pi4-poe-plus.png) |
+| **M5Dial (rear face)** | **ATOM Lite (rear face)** |
+| ![Dial rear face with access sketches](docs/images/dial.png) | ![ATOM Lite with rear fastener and expansion references](docs/images/atom-lite.png) |
+| **Unit Angle U005** | **Pi 4 mounting holes** |
+| ![Angle unit with through holes and knob](docs/images/unit-angle.png) | ![Pi 4 top view](docs/images/pi4.png) |
+
+## Install and use
+
+Requires SolidCraft 0.68.0 or later.
+
+1. Download the release ZIP and choose **Preferences → Plugins → Install plugin** in SolidCraft. You can also use the public GitHub repository URL in the install dialog when URL installation is available.
+2. On the Model tab, use **Electronics** in the Plugins group. Search by product name or SKU and choose a reference. Enter its position, and for the Dial or PoE stack adjust the panel or mounting heights. Click Insert.
+3. Use **Electronics mounting pattern**, **Electronics port access**, **Electronics pin positions** and **Electronics dimensions** from the Plugins menu. The port access tool offers either a rectangle in the connector-face plane or a volume swept outward by the travel you enter.
+4. Build or move your enclosure relative to the named component and use SolidCraft's interference inspection. Hide or remove the separate access component when finished.
+
+Most devices use the lower-left PCB or housing corner at underside Z=0. The M5Dial uses the center of the nominal Ø45 opening at the front face of the panel (Z=0). Its head projects upward and its barrel and rear connectors downwards. The catalog records the exact axis orientation for each model.
+
+A nominal thread mark only locates the intended screw. Unknown hole depths remain unspecified, and the shell remains a solid reference. Most connector shells are rectangular occupancy envelopes. The port access tool positions a separate reference for the opening or mating space. Confirm actual connector depth, part variation, fit and cable/fan clearance for tight cases.
+
+## Build
+
+Install stable Rust and the WebAssembly target, plus Python 3.11 or later.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo fmt --all -- --check
+cargo test --locked --workspace
+cargo clippy --locked --workspace --all-targets -- -D warnings
+python tools/build.py
+```
+
+For an offline rebuild after fetching dependencies, pass `--offline`. To exercise the package on an installed SolidCraft CLI:
+
+```sh
+python tools/build.py --check --cli solidcraft-cli
+```
+
+The installable ZIP and its SHA-256 checksum are in `dist/`. Host cases run in scratch designs. See [contributing](CONTRIBUTING.md) for adding dimensions and checking geometry.
+
+Version 0.1.0 passed all 7 Rust unit tests and 34 SolidCraft 0.68.0 host cases. Exact solid inspection confirmed the modeled Pi 4/Pi 5 and Unit Angle mounting bores, the stack heights, and zero internal intersections for both default Pi 4 HAT stacks. These checks concern the generated reference geometry.
+
+## 日本語
+
+電子機器にケースや治具を設計するための寸法リファレンスです。特に以下を収録しています。
+
+- M5Dial / Dial v1.1（推奨パネル穴 Ø45 ±0.2 mm、取付板厚 0–6 mm、前後の突出と端子位置）
+- M5Stack ATOM Lite / Matrix ほか（外形、背面固定位置、USB-C / Groveの開口位置）
+- M5Stack 回転角ユニット U005（24 × 32 mm、取付穴 Ø5 × 2、つまみ含む高さは図面で22.3 mm）
+- Raspberry Pi 4 / 5 および Pi 4 + 公式PoE HAT / PoE+ HAT（組立高さの調整、基板固定穴、コネクタ周囲の干渉確認）
+- ESP32開発基板など
+
+リリースZIPをSolidCraftのプラグイン設定からインストールします。Modelタブの **Electronics** を開くと機種を検索できます。取付穴のスケッチと端子アクセス用のスケッチ・余裕領域はPluginsメニューから挿入できます。
+
+メーカー図面の明記寸法、図面・写真からの概算、設計上の仮定をデータに区別して保存しています。PoE HATのスペーサーやファンの高さは現物に合わせて調整できます。
+
+Pi 4にPoE HATを重ねた初期値の外形は約88 × 59 × 21.5 mm、PoE+ HATでは約88.3 × 59 × 22.5 mmです。組立高さは使用するスペーサー・ネジ・ファンに応じて変わります。
+
+## License
+
+MIT OR Apache-2.0. Original model construction and data transcription only. Manufacturer datasheets and photographs remain external links. Product names identify the hardware represented. See [attribution](ATTRIBUTION.md).

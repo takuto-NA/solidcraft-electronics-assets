@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-stickc-plus2"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-stickc-plus2",
+        "body_count": 1,
+        "port_count": 3
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

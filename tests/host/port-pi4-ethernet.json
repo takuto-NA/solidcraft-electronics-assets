@@ -1,0 +1,34 @@
+{
+  "entry": "port-access",
+  "params": {
+    "asset_id": "raspberry-pi-4b",
+    "port": "Ethernet (RJ45) shell",
+    "access_mode": "volume",
+    "margin_mm": 1,
+    "travel_mm": 12
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "representation": "port-access",
+        "bounds_mm": [
+          [
+            [
+              88,
+              37,
+              0.6
+            ],
+            [
+              100,
+              54.5,
+              16.1
+            ]
+          ]
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

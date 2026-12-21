@@ -1,0 +1,10 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-dial",
+    "panel_thickness_mm": 7
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

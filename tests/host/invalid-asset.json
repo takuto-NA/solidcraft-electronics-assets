@@ -1,0 +1,9 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "unknown-model"
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

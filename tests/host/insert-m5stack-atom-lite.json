@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-atom-lite"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-atom-lite",
+        "body_count": 1,
+        "port_count": 4
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

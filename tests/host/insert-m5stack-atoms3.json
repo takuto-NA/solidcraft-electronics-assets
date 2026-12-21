@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-atoms3"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-atoms3",
+        "body_count": 1,
+        "port_count": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

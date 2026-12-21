@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-unit-angle-u005"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-unit-angle-u005",
+        "body_count": 3,
+        "port_count": 1
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}

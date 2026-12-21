@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "espressif-esp32-s3-devkitc-1-v1-1"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "espressif-esp32-s3-devkitc-1-v1-1",
+        "body_count": 11,
+        "port_count": 2
+      }
+    },
+    "model": {
+      "body_count": 11
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "entry": "mounting",
+  "params": {
+    "asset_id": "raspberry-pi-5"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hole_count": 6,
+        "margin_mm": 0
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

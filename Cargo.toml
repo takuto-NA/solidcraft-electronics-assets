@@ -1,0 +1,38 @@
+[package]
+name = "solidcraft-electronics-assets"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Mechanical reference assets for electronics enclosure design in SolidCraft"
+repository = "https://github.com/takuto-NA/solidcraft-electronics-assets"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[workspace]
+members = ["tools/componentize"]
+default-members = ["."]
+resolver = "3"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[build-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen = "0.57.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+expect_used = "deny"
+panic = "deny"
+unwrap_used = "deny"

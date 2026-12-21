@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "m5stack-dial",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack Dial (K130)",
+      "aliases": [
+        "M5Dial",
+        "m5 dial",
+        "k130",
+        "dial",
+        "ダイヤル",
+        "m5ダイヤル",
+        "original",
+        "stamp-s3"
+      ],
+      "title_size": "Ø51 x 32.3 mm; Ø45 panel",
+      "hint": "Front Ø51, overall 32.3 deep, Ø45 ±0.2 panel cutout, panel 0–6 thick, retainer 5 thick. Panel front Z=0; head +14.6, rear -17.7. USB-C -Y; Grove A/B and power rear -Z. Rear opening profiles are drawing estimates.",
+      "frame": "Center of the recommended panel hole (0,0,0). Z=0 is the finished front panel face. Looking at the dial face, arrow up points +Y, USB-C -Y; rear view reflects X.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/ja/core/M5Dial.pdf#page=8",
+          "locator": "M5Dial Japanese product PDF p.8, dated 2026-09-08."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/Dial",
+          "locator": "Specifications, revision and port names."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Threaded barrel outer envelope",
+          "shape": "cylinder",
+          "min_mm": [
+            -22,
+            -22,
+            -14.2
+          ],
+          "max_mm": [
+            22,
+            22,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear threaded diameter ≈44 from side silhouette scaled to Ø51; panel hole Ø45 is a separate dimension."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "28.8 to rear barrel face minus 14.6 front height = 14.2 behind panel."
+          }
+        },
+        {
+          "name": "Rotating knob envelope",
+          "shape": "cylinder",
+          "min_mm": [
+            -25.5,
+            -25.5,
+            0
+          ],
+          "max_mm": [
+            25.5,
+            25.5,
+            14.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Front diameter Ø51."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "14.6 axial head height."
+          }
+        },
+        {
+          "name": "Retention ring",
+          "shape": "ring",
+          "min_mm": [
+            -25.5,
+            -25.5,
+            -5
+          ],
+          "max_mm": [
+            25.5,
+            25.5,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Outer nut diameter about 51; inner Ø44.3 is a nominal interface envelope."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "5 mm ring width; positioned below entered panel thickness."
+          },
+          "inner_diameter_mm": 44.3,
+          "role": "panel-nut"
+        },
+        {
+          "name": "Rear Stamp carrier",
+          "shape": "box",
+          "min_mm": [
+            -8.5,
+            -14,
+            -17.7
+          ],
+          "max_mm": [
+            8.5,
+            10,
+            -14.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view central Stamp area, reflected X; simplified footprint approx 17 x 24."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "32.3 total versus 28.8 rear barrel; 3.5 rear projection."
+          }
+        },
+        {
+          "name": "Rear boss left",
+          "shape": "cylinder",
+          "min_mm": [
+            -14,
+            -2,
+            -17.7
+          ],
+          "max_mm": [
+            -10,
+            2,
+            -14.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear boss centers 24 apart; outer Ø4 approximate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "3.5 rear projection from 32.3-28.8."
+          }
+        },
+        {
+          "name": "Rear boss right",
+          "shape": "cylinder",
+          "min_mm": [
+            10,
+            -2,
+            -17.7
+          ],
+          "max_mm": [
+            14,
+            2,
+            -14.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear boss centers 24 apart; outer Ø4 approximate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "3.5 rear projection."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "Panel opening",
+          "center_mm": [
+            0,
+            0
+          ],
+          "diameter_mm": 45,
+          "kind": "panel-cutout",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Suggested round opening Ø45 ±0.2."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C cable access",
+          "axis": "-y",
+          "plane_mm": -22,
+          "min_uv_mm": [
+            -5,
+            -14.2
+          ],
+          "max_uv_mm": [
+            5,
+            -9.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector centered at lower side of barrel; rectangle from side silhouette scaled by Ø51/32.3. Curved housing makes face depth approximate."
+          }
+        },
+        {
+          "name": "Grove A rear access",
+          "axis": "-z",
+          "plane_mm": -14.2,
+          "min_uv_mm": [
+            -19.5,
+            -5
+          ],
+          "max_uv_mm": [
+            -14.5,
+            5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view right Port A reflected to -X, y≈0; 5 x 10 rectangle estimate."
+          }
+        },
+        {
+          "name": "Grove B rear access",
+          "axis": "-z",
+          "plane_mm": -14.2,
+          "min_uv_mm": [
+            14.5,
+            -5
+          ],
+          "max_uv_mm": [
+            19.5,
+            5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view left Port B reflected to +X, y≈0; 5 x 10 rectangle estimate."
+          }
+        },
+        {
+          "name": "DC power terminal rear",
+          "axis": "-z",
+          "plane_mm": -14.2,
+          "min_uv_mm": [
+            -4,
+            11
+          ],
+          "max_uv_mm": [
+            4,
+            20
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear upper two-pin terminal. Outer opening estimate, pitch 2.54 in product specs."
+          }
+        }
+      ],
+      "pins": [],
+      "panel": {
+        "diameter_mm": 45,
+        "tolerance_mm": 0.2,
+        "max_thickness_mm": 6,
+        "default_thickness_mm": 3,
+        "evidence": {
+          "source": "mechanical",
+          "basis": "published",
+          "detail": "Ø45 ±0.2 and 0–6 mm panel range in mounting diagram."
+        }
+      },
+      "notes": [
+        "The ring follows entered panel thickness so its bearing face is at Z=-panel thickness. Thread form, ribs and recessed details are omitted.",
+        "Access rectangles are drawing estimates. Measure rear connector and mating cable geometry when tighter tolerances matter.",
+        "Original K130 and v1.1 have separate identities; their published external drawing gives the same dimensions."
+      ]
+    },
+    {
+      "id": "m5stack-dial-v1-1",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack Dial v1.1 (K130-V11)",
+      "aliases": [
+        "M5Dial",
+        "m5 dial",
+        "k130",
+        "dial",
+        "ダイヤル",
+        "m5ダイヤル",
+        "v1.1",
+        "stamp-s3a"
+      ],
+      "title_size": "Ø51 x 32.3 mm; Ø45 panel",
+      "hint": "Front Ø51, overall 32.3 deep, Ø45 ±0.2 panel cutout, panel 0–6 thick, retainer 5 thick. Panel front Z=0; head +14.6, rear -17.7. USB-C -Y; Grove A/B and power rear -Z. Rear opening profiles are drawing estimates.",
+      "frame": "Center of the recommended panel hole (0,0,0). Z=0 is the finished front panel face. Looking at the dial face, arrow up points +Y, USB-C -Y; rear view reflects X.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/core/M5Dial/img-4739e0cc-227a-4f6b-9956-48915212e9c8.png",
+          "locator": "Official Dial v1.1 Model Size image linked from product page."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/Dial_v1.1",
+          "locator": "Specifications, revision and port names."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Threaded barrel outer envelope",
+          "shape": "cylinder",
+          "min_mm": [
+            -22,
+            -22,
+            -14.2
+          ],
+          "max_mm": [
+            22,
+            22,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear threaded diameter ≈44 from side silhouette scaled to Ø51; panel hole Ø45 is a separate dimension."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "28.8 to rear barrel face minus 14.6 front height = 14.2 behind panel."
+          }
+        },
+        {
+          "name": "Rotating knob envelope",
+          "shape": "cylinder",
+          "min_mm": [
+            -25.5,
+            -25.5,
+            0
+          ],
+          "max_mm": [
+            25.5,
+            25.5,
+            14.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Front diameter Ø51."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "14.6 axial head height."
+          }
+        },
+        {
+          "name": "Retention ring",
+          "shape": "ring",
+          "min_mm": [
+            -25.5,
+            -25.5,
+            -5
+          ],
+          "max_mm": [
+            25.5,
+            25.5,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Outer nut diameter about 51; inner Ø44.3 is a nominal interface envelope."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "5 mm ring width; positioned below entered panel thickness."
+          },
+          "inner_diameter_mm": 44.3,
+          "role": "panel-nut"
+        },
+        {
+          "name": "Rear Stamp carrier",
+          "shape": "box",
+          "min_mm": [
+            -8.5,
+            -14,
+            -17.7
+          ],
+          "max_mm": [
+            8.5,
+            10,
+            -14.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view central Stamp area, reflected X; simplified footprint approx 17 x 24."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "32.3 total versus 28.8 rear barrel; 3.5 rear projection."
+          }
+        },
+        {
+          "name": "Rear boss left",
+          "shape": "cylinder",
+          "min_mm": [
+            -14,
+            -2,
+            -17.7
+          ],
+          "max_mm": [
+            -10,
+            2,
+            -14.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear boss centers 24 apart; outer Ø4 approximate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "3.5 rear projection from 32.3-28.8."
+          }
+        },
+        {
+          "name": "Rear boss right",
+          "shape": "cylinder",
+          "min_mm": [
+            10,
+            -2,
+            -17.7
+          ],
+          "max_mm": [
+            14,
+            2,
+            -14.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear boss centers 24 apart; outer Ø4 approximate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "3.5 rear projection."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "Panel opening",
+          "center_mm": [
+            0,
+            0
+          ],
+          "diameter_mm": 45,
+          "kind": "panel-cutout",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Suggested round opening Ø45 ±0.2."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C cable access",
+          "axis": "-y",
+          "plane_mm": -22,
+          "min_uv_mm": [
+            -5,
+            -14.2
+          ],
+          "max_uv_mm": [
+            5,
+            -9.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector centered at lower side of barrel; rectangle from side silhouette scaled by Ø51/32.3. Curved housing makes face depth approximate."
+          }
+        },
+        {
+          "name": "Grove A rear access",
+          "axis": "-z",
+          "plane_mm": -14.2,
+          "min_uv_mm": [
+            -19.5,
+            -5
+          ],
+          "max_uv_mm": [
+            -14.5,
+            5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view right Port A reflected to -X, y≈0; 5 x 10 rectangle estimate."
+          }
+        },
+        {
+          "name": "Grove B rear access",
+          "axis": "-z",
+          "plane_mm": -14.2,
+          "min_uv_mm": [
+            14.5,
+            -5
+          ],
+          "max_uv_mm": [
+            19.5,
+            5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view left Port B reflected to +X, y≈0; 5 x 10 rectangle estimate."
+          }
+        },
+        {
+          "name": "DC power terminal rear",
+          "axis": "-z",
+          "plane_mm": -14.2,
+          "min_uv_mm": [
+            -4,
+            11
+          ],
+          "max_uv_mm": [
+            4,
+            20
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear upper two-pin terminal. Outer opening estimate, pitch 2.54 in product specs."
+          }
+        }
+      ],
+      "pins": [],
+      "panel": {
+        "diameter_mm": 45,
+        "tolerance_mm": 0.2,
+        "max_thickness_mm": 6,
+        "default_thickness_mm": 3,
+        "evidence": {
+          "source": "mechanical",
+          "basis": "published",
+          "detail": "Ø45 ±0.2 and 0–6 mm panel range in mounting diagram."
+        }
+      },
+      "notes": [
+        "The ring follows entered panel thickness so its bearing face is at Z=-panel thickness. Thread form, ribs and recessed details are omitted.",
+        "Access rectangles are drawing estimates. Measure rear connector and mating cable geometry when tighter tolerances matter.",
+        "Original K130 and v1.1 have separate identities; their published external drawing gives the same dimensions."
+      ]
+    },
+    {
+      "id": "m5stack-unit-angle-u005",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack Unit Angle (U005)",
+      "aliases": [
+        "u005",
+        "angle unit",
+        "potentiometer",
+        "rotary angle",
+        "回転角ユニット",
+        "ボリューム"
+      ],
+      "title_size": "24 x 32 x 22.3 mm drawing",
+      "hint": "24 x 32 x 8 housing, R4. 2 x Ø5 through at (4,12) and (20,12), 16 pitch. Knob axis (12,24), Ø9.5, top Z=22.3 (spec table rounds to 22). Grove at -Y.",
+      "frame": "Housing lower-left corner looking at knob, bottom Z=0. Knob y=24, Grove -Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/unit/angle.pdf#page=3",
+          "locator": "Official Unit Angle PDF p.3, Model Size, downloaded 2026-12-22."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/unit/Unit_Angle",
+          "locator": "Product size 32 x 24 x 22 and two LEGO-compatible holes."
+        },
+        {
+          "id": "requested",
+          "url": "https://shop.iothonpo.com/product/m5stack-u005/",
+          "locator": "User-selected U005 listing."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            24,
+            32,
+            8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "24 x 32, R4."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Body height 8."
+          },
+          "radius_mm": 4
+        },
+        {
+          "name": "Knob neck",
+          "shape": "cylinder",
+          "min_mm": [
+            8.5,
+            20.5,
+            8
+          ],
+          "max_mm": [
+            15.5,
+            27.5,
+            9.5
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Stem diameter from side silhouette; center 12 from side, 8 from top."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Side gap about 1.5 between housing and knob."
+          }
+        },
+        {
+          "name": "Rotating knob",
+          "shape": "cylinder",
+          "min_mm": [
+            7.25,
+            19.25,
+            9.5
+          ],
+          "max_mm": [
+            16.75,
+            28.75,
+            22.3
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø9.5; axis 8 from top, centered in 24."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Peak Z 22.3 drawing; lower face Z≈9.5 from side view."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "LEGO fixing left",
+          "center_mm": [
+            4,
+            12
+          ],
+          "diameter_mm": 5,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø5, 16 spacing and 12 from end; symmetric in 24 wide body, both faces show holes."
+          }
+        },
+        {
+          "name": "LEGO fixing right",
+          "center_mm": [
+            20,
+            12
+          ],
+          "diameter_mm": 5,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "As left."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "Grove 4-pin access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            6.9,
+            2.6
+          ],
+          "max_uv_mm": [
+            17.1,
+            8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "End view scaled to 24 width, 8 height."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "The knob is a simple rotating cylindrical envelope without ribs or exact shaft contour.",
+        "Table gives 22 mm total; dimension drawing gives 22.3 mm, used for geometry."
+      ]
+    }
+  ],
+  "assemblies": []
+}

@@ -1,0 +1,16 @@
+{
+  "entry": "pins",
+  "params": {
+    "asset_id": "raspberry-pi-pico-rev3"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "pin_count": 40
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

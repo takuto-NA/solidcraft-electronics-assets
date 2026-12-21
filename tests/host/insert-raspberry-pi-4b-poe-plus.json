@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "raspberry-pi-4b-poe-plus"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "raspberry-pi-4b-poe-plus",
+        "body_count": 41,
+        "port_count": 8
+      }
+    },
+    "model": {
+      "body_count": 41
+    }
+  }
+}

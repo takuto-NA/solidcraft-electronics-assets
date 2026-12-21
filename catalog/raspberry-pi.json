@@ -1,0 +1,2613 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "raspberry-pi-4b",
+      "manufacturer": "Raspberry Pi",
+      "name": "Raspberry Pi 4 Model B",
+      "aliases": [
+        "rpi4",
+        "pi4",
+        "4b",
+        "raspi",
+        "ラズパイ4"
+      ],
+      "title_size": "85 x 56 mm PCB",
+      "hint": "85 x 56 PCB, R3, 4 x Ø2.7 on 58 x 49; hole centers (3.5,3.5), (61.5,3.5), (3.5,52.5), (61.5,52.5). USB/Ethernet +X; USB-C, 2x HDMI and AV -Y; SD underside -X. PCB Z 1.6 estimated.",
+      "frame": "Origin at the lower-left PCB bounding corner, underside Z=0, viewed from the component side. USB-A/Ethernet face +X; power/HDMI face -Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf",
+          "locator": "Pi 4 mechanical drawing, p.1; published Z labels and dimensions."
+        },
+        {
+          "id": "bottom-photo",
+          "url": "https://cdn-shop.adafruit.com/970x728/4296-12.jpg",
+          "locator": "Adafruit product 4296 underside image; board outline calibration."
+        },
+        {
+          "id": "front-photo",
+          "url": "https://www.adafruit.com/product/4296",
+          "locator": "Side/connector photographs for identification."
+        }
+      ],
+      "parts": [
+        {
+          "name": "PCB",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            85,
+            56,
+            1.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "85 x 56 PCB and R3 corners."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "PCB thickness 1.6 mm provisional; drawing does not label substrate thickness."
+          },
+          "radius_mm": 3
+        },
+        {
+          "name": "GPIO 40-pin header",
+          "shape": "box",
+          "min_mm": [
+            7.1,
+            50,
+            1.6
+          ],
+          "max_mm": [
+            57.9,
+            55,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Long header footprint; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=8.5 interpreted as the height above the top PCB surface."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "PoE 4-pin header",
+          "shape": "box",
+          "min_mm": [
+            59,
+            43.9,
+            1.6
+          ],
+          "max_mm": [
+            64,
+            48.9,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "2x2 header centered x=61.5, y=52.5-6.14; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Pins height approximated by GPIO header; actual installed height varies."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "Ethernet jack",
+          "shape": "box",
+          "min_mm": [
+            66.6,
+            38,
+            1.6
+          ],
+          "max_mm": [
+            88,
+            53.5,
+            15.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Ethernet shell center y=45.75; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=13.5 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "USB 3.0 dual stack",
+          "shape": "box",
+          "min_mm": [
+            70.5,
+            20,
+            1.6
+          ],
+          "max_mm": [
+            88,
+            34,
+            17.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB shell center y=27, includes face tabs; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=16 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "USB 2.0 dual stack",
+          "shape": "box",
+          "min_mm": [
+            70.3,
+            1.7,
+            1.6
+          ],
+          "max_mm": [
+            88,
+            16.3,
+            17.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB shell center y=9, includes face tabs; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=16 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "USB-C power",
+          "shape": "box",
+          "min_mm": [
+            6.9,
+            -1.3,
+            1.6
+          ],
+          "max_mm": [
+            15.5,
+            6.2,
+            4.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Power center x=3.5+7.7=11.2; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=3.2 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "Micro-HDMI 0",
+          "shape": "box",
+          "min_mm": [
+            22.4,
+            -1.4,
+            1.6
+          ],
+          "max_mm": [
+            29.6,
+            6.6,
+            4.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Power-to-HDMI pitch 14.8; center x=26.0; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=3 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "Micro-HDMI 1",
+          "shape": "box",
+          "min_mm": [
+            35.9,
+            -1.4,
+            1.6
+          ],
+          "max_mm": [
+            43.1,
+            6.6,
+            4.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "HDMI pitch 13.5; center x=39.5; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=3 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "Audio AV jack",
+          "shape": "box",
+          "min_mm": [
+            50.5,
+            -2.5,
+            1.6
+          ],
+          "max_mm": [
+            57.5,
+            12.5,
+            7.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Audio jack body/overhang x≈54; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=6 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "Display FFC connector",
+          "shape": "box",
+          "min_mm": [
+            1.5,
+            16.8,
+            1.6
+          ],
+          "max_mm": [
+            5.5,
+            39.2,
+            7.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Display ribbon outline; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=5.5 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "Camera FFC connector",
+          "shape": "box",
+          "min_mm": [
+            45,
+            0.3,
+            1.6
+          ],
+          "max_mm": [
+            49,
+            22.7,
+            7.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Camera ribbon outline; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=5.5 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "Processor package",
+          "shape": "box",
+          "min_mm": [
+            21.7,
+            25,
+            1.6
+          ],
+          "max_mm": [
+            36.8,
+            40,
+            4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Processor footprint; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Drawing Z=2.4 interpreted as the height above the top PCB surface."
+          }
+        },
+        {
+          "name": "Memory package",
+          "shape": "box",
+          "min_mm": [
+            39,
+            25,
+            1.6
+          ],
+          "max_mm": [
+            50.6,
+            40,
+            3.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Adjacent memory footprint; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "1.5 mm package preview; height not called out."
+          }
+        },
+        {
+          "name": "Wireless shield",
+          "shape": "box",
+          "min_mm": [
+            6.6,
+            36.1,
+            1.6
+          ],
+          "max_mm": [
+            17.4,
+            49.1,
+            4.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Shield/module outline; top-view extents calibrated against 85 x 56 mm PCB and rounded to about 0.1 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.5 mm shield/component stack preview."
+          }
+        },
+        {
+          "name": "microSD socket underside",
+          "shape": "box",
+          "min_mm": [
+            1.4,
+            21.3,
+            -1.8
+          ],
+          "max_mm": [
+            13.3,
+            34.1,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Bottom view, flip X; PCB x=105..693 px, y=175..561 px; socket x=601..683, y=326..414."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Socket Z protrusion assumed 1.8 mm; no bottom dimension provided."
+          }
+        },
+        {
+          "name": "GPIO solder-tail band",
+          "shape": "box",
+          "min_mm": [
+            7.1,
+            50,
+            -1.8
+          ],
+          "max_mm": [
+            58,
+            55,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Header solder row band, reflected into top-side frame."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "1.8 mm underside tail envelope; measured tails may differ."
+          }
+        },
+        {
+          "name": "Ethernet solder-tail zone",
+          "shape": "box",
+          "min_mm": [
+            71.3,
+            39,
+            -1.5
+          ],
+          "max_mm": [
+            84,
+            52.5,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Solder pins below Ethernet housing; rectangular occupied planning band."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "1.5 mm solder protrusion preview."
+          }
+        },
+        {
+          "name": "USB solder-tail zone",
+          "shape": "box",
+          "min_mm": [
+            73,
+            3,
+            -1.5
+          ],
+          "max_mm": [
+            84.5,
+            33.5,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Solder pins under the two USB housings; combined rectangular planning zone."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "1.5 mm solder protrusion preview."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "Case mounting 1",
+          "center_mm": [
+            3.5,
+            3.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch, 3.5 mm left/bottom offsets, 2.7 mm inner bore and 6 mm surrounding land."
+          },
+          "land_diameter_mm": 6
+        },
+        {
+          "name": "Case mounting 2",
+          "center_mm": [
+            61.5,
+            3.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch, 3.5 mm left/bottom offsets, 2.7 mm inner bore and 6 mm surrounding land."
+          },
+          "land_diameter_mm": 6
+        },
+        {
+          "name": "Case mounting 3",
+          "center_mm": [
+            3.5,
+            52.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch, 3.5 mm left/bottom offsets, 2.7 mm inner bore and 6 mm surrounding land."
+          },
+          "land_diameter_mm": 6
+        },
+        {
+          "name": "Case mounting 4",
+          "center_mm": [
+            61.5,
+            52.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch, 3.5 mm left/bottom offsets, 2.7 mm inner bore and 6 mm surrounding land."
+          },
+          "land_diameter_mm": 6
+        }
+      ],
+      "ports": [
+        {
+          "name": "Ethernet (RJ45) shell",
+          "axis": "+x",
+          "plane_mm": 88,
+          "min_uv_mm": [
+            38,
+            1.6
+          ],
+          "max_uv_mm": [
+            53.5,
+            15.1
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Ethernet center y=45.75; Z label 13.5.; center where labeled, outer face width/depth from the scaled outline; rectangular shell clearance."
+          }
+        },
+        {
+          "name": "USB 3.0 pair shell",
+          "axis": "+x",
+          "plane_mm": 88,
+          "min_uv_mm": [
+            20,
+            1.6
+          ],
+          "max_uv_mm": [
+            34,
+            17.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB center y=27; Z label 16.; center where labeled, outer face width/depth from the scaled outline; rectangular shell clearance."
+          }
+        },
+        {
+          "name": "USB 2.0 pair shell",
+          "axis": "+x",
+          "plane_mm": 88,
+          "min_uv_mm": [
+            1.7,
+            1.6
+          ],
+          "max_uv_mm": [
+            16.3,
+            17.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB center y=9; Z label 16.; center where labeled, outer face width/depth from the scaled outline; rectangular shell clearance."
+          }
+        },
+        {
+          "name": "USB-C power shell",
+          "axis": "-y",
+          "plane_mm": -1.3,
+          "min_uv_mm": [
+            6.9,
+            1.6
+          ],
+          "max_uv_mm": [
+            15.5,
+            4.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Power center x=11.2; Z label 3.2.; center where labeled, outer face width/depth from the scaled outline; rectangular shell clearance."
+          }
+        },
+        {
+          "name": "Micro-HDMI 0 shell",
+          "axis": "-y",
+          "plane_mm": -1.4,
+          "min_uv_mm": [
+            22.4,
+            1.6
+          ],
+          "max_uv_mm": [
+            29.6,
+            4.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "HDMI center x=26; Z label 3.; center where labeled, outer face width/depth from the scaled outline; rectangular shell clearance."
+          }
+        },
+        {
+          "name": "Micro-HDMI 1 shell",
+          "axis": "-y",
+          "plane_mm": -1.4,
+          "min_uv_mm": [
+            35.9,
+            1.6
+          ],
+          "max_uv_mm": [
+            43.1,
+            4.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "HDMI center x=39.5; Z label 3.; center where labeled, outer face width/depth from the scaled outline; rectangular shell clearance."
+          }
+        },
+        {
+          "name": "Audio AV jack shell",
+          "axis": "-y",
+          "plane_mm": -2.5,
+          "min_uv_mm": [
+            50.5,
+            1.6
+          ],
+          "max_uv_mm": [
+            57.5,
+            7.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "A/V jack outline and Z label 6; bounding rectangle.; center where labeled, outer face width/depth from the scaled outline; rectangular shell clearance."
+          }
+        },
+        {
+          "name": "microSD card insertion",
+          "axis": "-x",
+          "plane_mm": 1.4,
+          "min_uv_mm": [
+            21.3,
+            -1.8
+          ],
+          "max_uv_mm": [
+            34.1,
+            0
+          ],
+          "evidence": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Access plane at socket edge under PCB; height is provisional 1.8 mm. Card removal requires user-selected extra travel."
+          }
+        }
+      ],
+      "pins": [
+        {
+          "name": "GPIO outer row",
+          "start_mm": [
+            8.37,
+            53.77
+          ],
+          "step_mm": [
+            2.54,
+            0
+          ],
+          "count": 20,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Header centered at x=32.5, y=52.5, 2.54 pitch per GPIO standard; positions derived from symmetry. Pin shank/hole diameter not specified."
+          }
+        },
+        {
+          "name": "GPIO inner row",
+          "start_mm": [
+            8.37,
+            51.23
+          ],
+          "step_mm": [
+            2.54,
+            0
+          ],
+          "count": 20,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "As above; pitch 2.54."
+          }
+        },
+        {
+          "name": "PoE row A",
+          "start_mm": [
+            60.23,
+            45.09
+          ],
+          "step_mm": [
+            2.54,
+            0
+          ],
+          "count": 2,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Header center (61.5,46.36), 2.54 mm pitch."
+          }
+        },
+        {
+          "name": "PoE row B",
+          "start_mm": [
+            60.23,
+            47.63
+          ],
+          "step_mm": [
+            2.54,
+            0
+          ],
+          "count": 2,
+          "diameter_mm": null,
+          "plane_mm": 1.6,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Header center (61.5,46.36), 2.54 mm pitch."
+          }
+        }
+      ],
+      "notes": [
+        "The 85 x 56 dimension belongs to the PCB; the connectors extend beyond it.",
+        "Connector boxes occupy the outer shell including tabs and are useful for preliminary interference, including near screw holes. They do not reproduce socket cavities or loose cables.",
+        "Underside sockets and solder tails use provisional heights; small SMDs and board-revision changes are not exhaustively represented."
+      ]
+    },
+    {
+      "id": "raspberry-pi-5",
+      "manufacturer": "Raspberry Pi",
+      "name": "Raspberry Pi 5",
+      "aliases": [
+        "rpi5",
+        "pi5",
+        "raspi",
+        "ラズパイ5"
+      ],
+      "title_size": "85 x 56 mm PCB",
+      "hint": "85 x 56 PCB; 4 x Ø2.7 on 58 x 49, 2 x Ø3 cooler holes at (3.5,9.5), (61.5,46.5). USB and RJ45 +X; USB-C/HDMI -Y, power button and microSD -X. Z partly drawing-estimated.",
+      "frame": "Origin at the lower-left PCB bounding corner, underside Z=0, viewed from the component side. USB-A/Ethernet face +X; power/HDMI face -Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf",
+          "locator": "Top and side mechanical views, p.1."
+        },
+        {
+          "id": "overview",
+          "url": "https://www.raspberrypi.com/documentation/computers/sbcs.html",
+          "locator": "Pi 5 parts overview."
+        }
+      ],
+      "parts": [
+        {
+          "name": "PCB",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            85,
+            56,
+            1.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Published 85 x 56; R3 inferred from rounded outline."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "PCB thickness approx. 1.4 mm; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          },
+          "radius_mm": 3
+        },
+        {
+          "name": "GPIO 40-pin header",
+          "shape": "box",
+          "min_mm": [
+            7.1,
+            49.9,
+            1.4
+          ],
+          "max_mm": [
+            57.9,
+            55,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "GPIO outer rectangle; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Pins top ~8.7 above PCB top; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "USB dual stack upper",
+          "shape": "box",
+          "min_mm": [
+            70.6,
+            39.7,
+            1.4
+          ],
+          "max_mm": [
+            88,
+            54.3,
+            17.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Center y=47; connector overhang is 3; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB shell uppermost ~16 above PCB top; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "USB dual stack middle",
+          "shape": "box",
+          "min_mm": [
+            70.6,
+            21.8,
+            1.4
+          ],
+          "max_mm": [
+            88,
+            36.4,
+            17.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Center y=29.1; connector overhang is 3; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB shell uppermost ~16 above PCB top; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "Ethernet jack",
+          "shape": "box",
+          "min_mm": [
+            66.7,
+            2.2,
+            1.4
+          ],
+          "max_mm": [
+            88,
+            18.2,
+            15.3
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Center y=10.2; connector overhang is 3; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Ethernet shell ~13.9 above PCB top; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "USB-C power",
+          "shape": "box",
+          "min_mm": [
+            6.8,
+            -1.3,
+            1.4
+          ],
+          "max_mm": [
+            15.6,
+            6,
+            4.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Center x=11.2; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Side view 3.2 nominal height interpreted from PCB top."
+          }
+        },
+        {
+          "name": "Micro-HDMI 0",
+          "shape": "box",
+          "min_mm": [
+            22.2,
+            -1.7,
+            1.4
+          ],
+          "max_mm": [
+            29.4,
+            6.9,
+            4.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Center x=25.8; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Side-view 3.4 nominal connector height, from PCB top."
+          }
+        },
+        {
+          "name": "Micro-HDMI 1",
+          "shape": "box",
+          "min_mm": [
+            35.6,
+            -1.7,
+            1.4
+          ],
+          "max_mm": [
+            42.8,
+            6.9,
+            4.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Center x=39.2; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Second connector same silhouette as first.; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "MIPI FFC A",
+          "shape": "box",
+          "min_mm": [
+            47.3,
+            0.7,
+            1.4
+          ],
+          "max_mm": [
+            50.3,
+            16.2,
+            5.5
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "First 22-pin FFC footprint; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "FFC top approx 4.1 above PCB; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "MIPI FFC B",
+          "shape": "box",
+          "min_mm": [
+            53.5,
+            0.7,
+            1.4
+          ],
+          "max_mm": [
+            56.5,
+            16.2,
+            5.5
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Second 22-pin FFC footprint; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "FFC top approx 4.1 above PCB; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "Main processor",
+          "shape": "box",
+          "min_mm": [
+            24.5,
+            14.2,
+            1.4
+          ],
+          "max_mm": [
+            41.7,
+            31.3,
+            4.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Central large package; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3 mm package/block preview; drawing has no individual Z for this package."
+          }
+        },
+        {
+          "name": "Other large IC",
+          "shape": "box",
+          "min_mm": [
+            52.4,
+            28.9,
+            1.4
+          ],
+          "max_mm": [
+            64.4,
+            41,
+            3.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Large square package; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2 mm preliminary package height."
+          }
+        },
+        {
+          "name": "Wireless shield",
+          "shape": "box",
+          "min_mm": [
+            7.2,
+            35.8,
+            1.4
+          ],
+          "max_mm": [
+            17.7,
+            48.9,
+            3.9
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Upper-left shield outline; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.5 mm provisional height."
+          }
+        },
+        {
+          "name": "PoE header",
+          "shape": "box",
+          "min_mm": [
+            59,
+            7,
+            1.4
+          ],
+          "max_mm": [
+            64,
+            12,
+            10
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Lower-right 2 x 2 header outline; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Similar pin height to 40-pin header; estimate.; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "Power button",
+          "shape": "box",
+          "min_mm": [
+            -0.45,
+            11.6,
+            1.4
+          ],
+          "max_mm": [
+            1.7,
+            14.9,
+            3.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Left-edge button center y=13.3; 0.45 overhang side-view label; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Switch height approx 2.2; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "microSD socket underside",
+          "shape": "box",
+          "min_mm": [
+            -1.7,
+            22.5,
+            -1.5
+          ],
+          "max_mm": [
+            14.2,
+            33.5,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "MicroSD opening under left edge, top projection and underside side profile; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "MicroSD underside ~1.5; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "GPIO solder-tail band",
+          "shape": "box",
+          "min_mm": [
+            7.1,
+            50,
+            -0.5
+          ],
+          "max_mm": [
+            57.9,
+            55,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Header band; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Visible short solder pins; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        },
+        {
+          "name": "Ethernet/USB solder-tail zone",
+          "shape": "box",
+          "min_mm": [
+            73,
+            4,
+            -2
+          ],
+          "max_mm": [
+            84,
+            52,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Port housing supports under USB/Ethernet region; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Some pins protrude ~2 below PCB; combined planning band; side profile scaled by the 3 mm right-hand overhang and 85 mm PCB, assume PCB thickness 1.4 mm."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "Case mounting 1",
+          "center_mm": [
+            3.5,
+            3.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch and Ø2.7; 3.5 left, symmetric 3.5 PCB vertical offsets inferred from alignment."
+          }
+        },
+        {
+          "name": "Case mounting 2",
+          "center_mm": [
+            61.5,
+            3.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch and Ø2.7; 3.5 left, symmetric 3.5 PCB vertical offsets inferred from alignment."
+          }
+        },
+        {
+          "name": "Case mounting 3",
+          "center_mm": [
+            3.5,
+            52.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch and Ø2.7; 3.5 left, symmetric 3.5 PCB vertical offsets inferred from alignment."
+          }
+        },
+        {
+          "name": "Case mounting 4",
+          "center_mm": [
+            61.5,
+            52.5
+          ],
+          "diameter_mm": 2.7,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "58 x 49 pitch and Ø2.7; 3.5 left, symmetric 3.5 PCB vertical offsets inferred from alignment."
+          }
+        },
+        {
+          "name": "Cooler lower-left",
+          "center_mm": [
+            3.5,
+            9.5
+          ],
+          "diameter_mm": 3,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "6 above lower-left mount, Ø3 callout on opposite cooler hole."
+          },
+          "group": "Cooler mounts"
+        },
+        {
+          "name": "Cooler upper-right",
+          "center_mm": [
+            61.5,
+            46.5
+          ],
+          "diameter_mm": 3,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "6 below upper-right mount; Ø3 callout."
+          },
+          "group": "Cooler mounts"
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB dual stack upper access",
+          "axis": "+x",
+          "plane_mm": 88,
+          "min_uv_mm": [
+            39.7,
+            1.4
+          ],
+          "max_uv_mm": [
+            54.3,
+            17.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "USB dual stack middle access",
+          "axis": "+x",
+          "plane_mm": 88,
+          "min_uv_mm": [
+            21.8,
+            1.4
+          ],
+          "max_uv_mm": [
+            36.4,
+            17.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "Ethernet jack access",
+          "axis": "+x",
+          "plane_mm": 88,
+          "min_uv_mm": [
+            2.2,
+            1.4
+          ],
+          "max_uv_mm": [
+            18.2,
+            15.3
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "USB-C power access",
+          "axis": "-y",
+          "plane_mm": -1.3,
+          "min_uv_mm": [
+            6.8,
+            1.4
+          ],
+          "max_uv_mm": [
+            15.6,
+            4.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "Micro-HDMI 0 access",
+          "axis": "-y",
+          "plane_mm": -1.7,
+          "min_uv_mm": [
+            22.2,
+            1.4
+          ],
+          "max_uv_mm": [
+            29.4,
+            4.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "Micro-HDMI 1 access",
+          "axis": "-y",
+          "plane_mm": -1.7,
+          "min_uv_mm": [
+            35.6,
+            1.4
+          ],
+          "max_uv_mm": [
+            42.8,
+            4.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "Power button access",
+          "axis": "-x",
+          "plane_mm": -0.45,
+          "min_uv_mm": [
+            11.6,
+            1.4
+          ],
+          "max_uv_mm": [
+            14.9,
+            3.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "microSD socket underside access",
+          "axis": "-x",
+          "plane_mm": -1.7,
+          "min_uv_mm": [
+            22.5,
+            -1.5
+          ],
+          "max_uv_mm": [
+            33.5,
+            0
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Connector/switch shell projection; height from side view or stated planning estimate.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        }
+      ],
+      "pins": [
+        {
+          "name": "GPIO outer row",
+          "start_mm": [
+            8.37,
+            53.77
+          ],
+          "step_mm": [
+            2.54,
+            0
+          ],
+          "count": 20,
+          "diameter_mm": null,
+          "plane_mm": 1.4,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "20 centers, 2.54 grid, centered on (32.5,52.5).; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        },
+        {
+          "name": "GPIO inner row",
+          "start_mm": [
+            8.37,
+            51.23
+          ],
+          "step_mm": [
+            2.54,
+            0
+          ],
+          "count": 20,
+          "diameter_mm": null,
+          "plane_mm": 1.4,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "20 centers, 2.54 grid.; scale calibrated from 85 x 56 PCB top view (x=482..1352, y=487..1061 at 260 dpi), rounded to ~0.1–0.5 mm."
+          }
+        }
+      ],
+      "notes": [
+        "The two additional Ø3 holes are cooler mounting holes. Pi 4 HAT PoE variants are not registered to Pi 5.",
+        "Side-view heights are approximate. The fitted active cooler, cable plugs, and unshown component heights are absent."
+      ]
+    },
+    {
+      "id": "raspberry-pi-pico-rev3",
+      "manufacturer": "Raspberry Pi",
+      "name": "Raspberry Pi Pico Rev3",
+      "aliases": [
+        "pico",
+        "rp2040",
+        "raspi pico"
+      ],
+      "title_size": "21 x 51 x 1 mm PCB",
+      "hint": "21 x 51 x 1 PCB. 4 x Ø2.1 ±0.05, centers (4.8,2), (16.2,2), (4.8,49), (16.2,49). USB at +Y, 2 x 20 pins on 2.54 pitch (17.78 between rows). Unpopulated header.",
+      "frame": "Lower-left PCB corner, underside Z=0; USB +Y, SWD -Y. No installed pin headers.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf#page=7",
+          "locator": "Mechanical specification §2, Fig.3 (board Rev3)."
+        }
+      ],
+      "parts": [
+        {
+          "name": "PCB",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            21,
+            51,
+            1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "21 x 51 printed; R0.5 corner inferred."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "1 mm PCB thickness stated"
+          },
+          "radius_mm": 0.5
+        },
+        {
+          "name": "Micro-USB shell",
+          "shape": "box",
+          "min_mm": [
+            6.5,
+            46.4,
+            1
+          ],
+          "max_mm": [
+            14.5,
+            52.3,
+            4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "8 mm wide and 1.3 mm overhang; depth (~4.6 on board) from scaled drawing."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3 mm above PCB approximate Micro-USB shell height."
+          }
+        },
+        {
+          "name": "Processor",
+          "shape": "box",
+          "min_mm": [
+            7,
+            21.5,
+            1
+          ],
+          "max_mm": [
+            14,
+            28.5,
+            2.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Package silhouette, calibrated 21 x 51"
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "1.1 mm component height preview."
+          }
+        },
+        {
+          "name": "BOOTSEL button",
+          "shape": "box",
+          "min_mm": [
+            5.3,
+            36.8,
+            1
+          ],
+          "max_mm": [
+            8.7,
+            41.3,
+            3.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Switch envelope from figure"
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.2 mm button height provisional."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "Mount 1",
+          "center_mm": [
+            4.8,
+            2
+          ],
+          "diameter_mm": 2.1,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "4 x Ø2.1 ±0.05, 11.4 lateral pitch, 4.8 from left and 2 mm from either end."
+          }
+        },
+        {
+          "name": "Mount 2",
+          "center_mm": [
+            16.2,
+            2
+          ],
+          "diameter_mm": 2.1,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "4 x Ø2.1 ±0.05, 11.4 lateral pitch, 4.8 from left and 2 mm from either end."
+          }
+        },
+        {
+          "name": "Mount 3",
+          "center_mm": [
+            4.8,
+            49
+          ],
+          "diameter_mm": 2.1,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "4 x Ø2.1 ±0.05, 11.4 lateral pitch, 4.8 from left and 2 mm from either end."
+          }
+        },
+        {
+          "name": "Mount 4",
+          "center_mm": [
+            16.2,
+            49
+          ],
+          "diameter_mm": 2.1,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "4 x Ø2.1 ±0.05, 11.4 lateral pitch, 4.8 from left and 2 mm from either end."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "Micro-USB shell",
+          "axis": "+y",
+          "plane_mm": 52.3,
+          "min_uv_mm": [
+            6.5,
+            1
+          ],
+          "max_uv_mm": [
+            14.5,
+            4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "8 mm width, 1.3 mm overhang; assumed 3 mm shell height."
+          }
+        }
+      ],
+      "pins": [
+        {
+          "name": "Left pin row",
+          "start_mm": [
+            1.61,
+            1.37
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 20,
+          "diameter_mm": 1,
+          "plane_mm": 1,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "17.78 row pitch, 1.61 inset, 48.26 longitudinal span centered; Ø1."
+          }
+        },
+        {
+          "name": "Right pin row",
+          "start_mm": [
+            19.39,
+            1.37
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 20,
+          "diameter_mm": 1,
+          "plane_mm": 1,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "As above."
+          }
+        }
+      ],
+      "notes": [
+        "Only the four mounting bores are cut in the PCB. Forty user-pin bores are available in the pin positions sketch; castellation geometry is not reproduced.",
+        "Components other than the USB, processor and button are omitted. USB height is an assumption."
+      ]
+    },
+    {
+      "id": "raspberry-pi-poe-hat",
+      "manufacturer": "Raspberry Pi",
+      "name": "Raspberry Pi PoE HAT",
+      "aliases": [
+        "poe",
+        "SC0054 SC0106 SC0164",
+        "hat",
+        "fan",
+        "ポーイー"
+      ],
+      "title_size": "65 x 56.5 mm PCB",
+      "hint": "65 x 56.5 PCB, 4 x Ø2.75 on 58 x 49; 25 x 25 fan. Fan and transformer heights are photo estimates. Default stock spacer planning value 8 mm; use measured gap and heights.",
+      "frame": "As mounted on Pi 4, lower-left HAT PCB bounding corner, underside Z=0; GPIO +Y. Holes register to Pi 4 without X/Y shift.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://pip-assets.raspberrypi.com/categories/668-raspberry-pi-poe-hat/documents/RP-008319-DS-1-poe-hat-mechanical-drawing.pdf",
+          "locator": "Original HAT mechanical drawing p.1 incl. mounting-hole notes."
+        },
+        {
+          "id": "photo",
+          "url": "https://cdn-shop.adafruit.com/970x728/3953-01.jpg",
+          "locator": "Adafruit angled photo 3953-01, 25 mm fan used only for approximate height."
+        },
+        {
+          "id": "stack-photo",
+          "url": "https://cdn-shop.adafruit.com/970x728/3953-03.jpg",
+          "locator": "Adafruit assembled view"
+        },
+        {
+          "id": "spacers",
+          "url": "https://core-electronics.com.au/raspberry-pi-poe-hat-official.html",
+          "locator": "Distributor lists 8 mm standoffs."
+        },
+        {
+          "id": "product",
+          "url": "https://www.raspberrypi.com/products/poe-hat/",
+          "locator": "Compatible with Pi 4 and Pi 3B+; 25 mm fan."
+        },
+        {
+          "id": "bottom-photo",
+          "url": "https://cdn-shop.adafruit.com/970x728/3953-06.jpg",
+          "locator": "Adafruit back-top image 3953-06, reflected X; board x=142..542, y=190..536 px."
+        },
+        {
+          "id": "fan-spec",
+          "url": "https://www.sunon.com/jp/MANAGE/Docs/WEBCONT/Files/1750/DC%20Fan_20250731%28255-E%29_%E7%B6%B2%E9%A0%81%E7%94%A8.pdf#page=18",
+          "locator": "SUNON MF25060V2-1000U-A99 fan family, matching the photographed label. Drawing thickness 6.5 ±0.3."
+        }
+      ],
+      "parts": [
+        {
+          "name": "HAT PCB",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            65,
+            56.5,
+            1.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 x 56.5 outline, 58 x 49 mount pitch; R3 per original HAT mechanical specification."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "1.6 mm HAT PCB thickness used for assembly planning; no cross-section in the drawing."
+          },
+          "radius_mm": 3,
+          "reliefs": [
+            {
+              "min_xy_mm": [
+                -1,
+                7
+              ],
+              "max_xy_mm": [
+                5,
+                48.4
+              ],
+              "evidence": {
+                "source": "mechanical",
+                "basis": "drawing-estimate",
+                "detail": "65 x 56.5 calibrated p.1; unlabeled edges rounded to 0.1–0.5 mm."
+              }
+            },
+            {
+              "min_xy_mm": [
+                63,
+                27.25
+              ],
+              "max_xy_mm": [
+                66,
+                29.25
+              ],
+              "evidence": {
+                "source": "mechanical",
+                "basis": "published",
+                "detail": "2 x 2 case notch; center 24.75 above lower mount center."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fan envelope including screw heads",
+          "shape": "box",
+          "min_mm": [
+            15.1,
+            19.5,
+            1.6
+          ],
+          "max_mm": [
+            40.1,
+            44.5,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "25 x 25 fan published; location from calibrated fan circle centered x≈27.6, y≈32.1."
+          },
+          "z": {
+            "source": "fan-spec",
+            "basis": "photo-estimate",
+            "detail": "Fan label read from bottom photo; manufacturer drawing thickness 6.5 ±0.3 mm. Add ~2 mm for mounting/screw heads as a planning allowance."
+          },
+          "role": "fan"
+        },
+        {
+          "name": "Wound transformer",
+          "shape": "box",
+          "min_mm": [
+            42.5,
+            22.8,
+            1.6
+          ],
+          "max_mm": [
+            58.5,
+            43.2,
+            8.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "65 x 56.5 calibrated p.1; unlabeled edges rounded to 0.1–0.5 mm."
+          },
+          "z": {
+            "source": "photo",
+            "basis": "photo-estimate",
+            "detail": "Body shown recessed through board opening, approximate 7 mm above PCB."
+          },
+          "role": "transformer"
+        },
+        {
+          "name": "GPIO mating socket",
+          "shape": "box",
+          "min_mm": [
+            7.1,
+            50,
+            -8
+          ],
+          "max_mm": [
+            57.9,
+            55,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "65 x 56.5 calibrated p.1; unlabeled edges rounded to 0.1–0.5 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Socket gap envelope; defaults to 8 mm for stack planning."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "PoE mating socket",
+          "shape": "box",
+          "min_mm": [
+            59,
+            43.9,
+            -8
+          ],
+          "max_mm": [
+            64,
+            48.9,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "4-pin connector aligned with the Pi 4 PoE header, 6.14 from upper mount center."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Socket gap envelope."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "Underside capacitor",
+          "shape": "cylinder",
+          "min_mm": [
+            56.25,
+            12.75,
+            -5.5
+          ],
+          "max_mm": [
+            64.75,
+            21.25,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Circular underside capacitor outline in reflected back photograph, scaled using the 65 x 56.5 PCB."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Capacitor height estimated from typical pictured package, not calibrated in Z."
+          }
+        },
+        {
+          "name": "Wound transformer underside",
+          "shape": "box",
+          "min_mm": [
+            43.3,
+            24.2,
+            -3
+          ],
+          "max_mm": [
+            59.2,
+            40.4,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Reflected transformer outline x=178..276 px, y=289..388."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3 mm underside projection estimated."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "HAT mount 1",
+          "center_mm": [
+            3.5,
+            3.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6.2
+        },
+        {
+          "name": "HAT mount 2",
+          "center_mm": [
+            61.5,
+            3.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6.2
+        },
+        {
+          "name": "HAT mount 3",
+          "center_mm": [
+            3.5,
+            52.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6.2
+        },
+        {
+          "name": "HAT mount 4",
+          "center_mm": [
+            61.5,
+            52.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6.2
+        },
+        {
+          "name": "Fan airway",
+          "center_mm": [
+            27.6,
+            32
+          ],
+          "diameter_mm": 22,
+          "kind": "component-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Fan opening is visible from underside; diameter and center estimated from the board outline. This is an airflow opening, not a mount."
+          }
+        }
+      ],
+      "ports": [],
+      "pins": [],
+      "notes": [
+        "The drawing is a plan view; fan, transformer and underside Z geometry are approximate planning aids. Fan height includes screw-head envelope.",
+        "Hardware revisions and spacer kits differ. Use the measured spacer gap and fan/transformer heights for enclosure sizing, and allow clearance for fan airflow and wiring."
+      ]
+    },
+    {
+      "id": "raspberry-pi-poe-plus-hat",
+      "manufacturer": "Raspberry Pi",
+      "name": "Raspberry Pi PoE+ HAT",
+      "aliases": [
+        "poe plus",
+        "SC0468 SC1022",
+        "hat",
+        "fan",
+        "ポーイー"
+      ],
+      "title_size": "65 x 56.5 mm PCB",
+      "hint": "65 x 56.5 PCB, 4 x Ø2.75 on 58 x 49; 25 x 25 fan. Fan and transformer heights are photo estimates. Default stock spacer planning value 9 mm; use measured gap and heights.",
+      "frame": "As mounted on Pi 4, lower-left HAT PCB bounding corner, underside Z=0; GPIO +Y. Holes register to Pi 4 without X/Y shift.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://pip-assets.raspberrypi.com/categories/748-raspberry-pi-poe-hat/documents/RP-008321-DS-1-poe-plus-hat-product-brief.pdf#page=4",
+          "locator": "Product brief physical specification, p.4."
+        },
+        {
+          "id": "photo",
+          "url": "https://cdn-shop.adafruit.com/970x728/5058-07.jpg",
+          "locator": "Adafruit side photo 5058-07, extra stacking header is visible; estimate height above HAT PCB only."
+        },
+        {
+          "id": "stack-photo",
+          "url": "https://cdn-shop.adafruit.com/970x728/5058-11.jpg",
+          "locator": "Adafruit assembled view"
+        },
+        {
+          "id": "spacers",
+          "url": "https://forums.pimoroni.com/t/official-raspberry-pi-poe-hat-shorts-out-on-pi-3b/19416",
+          "locator": "Community-reported 9 mm stock spacers; manufacturer does not label their length."
+        },
+        {
+          "id": "product",
+          "url": "https://www.raspberrypi.com/products/poe-plus-hat/",
+          "locator": "Compatible with Pi 4 and Pi 3B+; 25 mm fan."
+        },
+        {
+          "id": "bottom-photo",
+          "url": "https://cdn-shop.adafruit.com/970x728/5058-05.jpg",
+          "locator": "Adafruit back-top image 5058-05, reflected X; board x=107..663, y=114..595 px."
+        },
+        {
+          "id": "fan-spec",
+          "url": "https://www.martinrowan.co.uk/2021/06/raspberry-pi-poe-hat-review-part-1/",
+          "locator": "Independent review identifies pictured ADDA AD0205MX-K59 and reports 25 x 25 x 6 mm fan."
+        }
+      ],
+      "parts": [
+        {
+          "name": "HAT PCB",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            65,
+            56.5,
+            1.6
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 x 56.5 outline, 58 x 49 mount pitch; R3 per original HAT mechanical specification."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "1.6 mm HAT PCB thickness used for assembly planning; no cross-section in the drawing."
+          },
+          "radius_mm": 3
+        },
+        {
+          "name": "Fan envelope including screw heads",
+          "shape": "box",
+          "min_mm": [
+            22.8,
+            12,
+            1.6
+          ],
+          "max_mm": [
+            47.8,
+            37,
+            10.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "25 x 25 fan published; location from calibrated square outline."
+          },
+          "z": {
+            "source": "fan-spec",
+            "basis": "photo-estimate",
+            "detail": "Review reports nominal 6 mm fan; 8.5 mm envelope above PCB includes estimated screw heads and mounting. Exact installed height is unverified."
+          },
+          "role": "fan"
+        },
+        {
+          "name": "Planar transformer core",
+          "shape": "box",
+          "min_mm": [
+            -0.3,
+            16.3,
+            1.6
+          ],
+          "max_mm": [
+            21.9,
+            34.3,
+            8.1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "18 mm core Y span printed, other extents from top view."
+          },
+          "z": {
+            "source": "photo",
+            "basis": "photo-estimate",
+            "detail": "Side profile; transformer lower than fan, ~6.5 mm above PCB."
+          },
+          "role": "transformer"
+        },
+        {
+          "name": "Transformer board front tab",
+          "shape": "box",
+          "min_mm": [
+            3,
+            7.4,
+            1.6
+          ],
+          "max_mm": [
+            18.6,
+            16.3,
+            3.7
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "65 x 56.5 calibrated top view p.4; unlabeled edges rounded to 0.1–0.5 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.1 mm plate envelope."
+          }
+        },
+        {
+          "name": "Transformer board rear tab",
+          "shape": "box",
+          "min_mm": [
+            3,
+            34.3,
+            1.6
+          ],
+          "max_mm": [
+            18.6,
+            41.4,
+            3.7
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "65 x 56.5 calibrated top view p.4; unlabeled edges rounded to 0.1–0.5 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.1 mm plate envelope."
+          }
+        },
+        {
+          "name": "Inductor beside fan",
+          "shape": "box",
+          "min_mm": [
+            33.5,
+            39.6,
+            1.6
+          ],
+          "max_mm": [
+            44.5,
+            48.6,
+            7.6
+          ],
+          "xy": {
+            "source": "stack-photo",
+            "basis": "photo-estimate",
+            "detail": "Square inductor visible beside fan, approximate positioning from angled assembled product photo."
+          },
+          "z": {
+            "source": "photo",
+            "basis": "photo-estimate",
+            "detail": "Tall square component below fan rim; estimate 6 mm."
+          }
+        },
+        {
+          "name": "GPIO mating socket",
+          "shape": "box",
+          "min_mm": [
+            7.1,
+            50,
+            -9
+          ],
+          "max_mm": [
+            57.9,
+            55,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "65 x 56.5 calibrated top view p.4; unlabeled edges rounded to 0.1–0.5 mm."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Socket gap envelope; defaults to 9 mm for stack planning."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "PoE mating socket",
+          "shape": "box",
+          "min_mm": [
+            59,
+            43.9,
+            -9
+          ],
+          "max_mm": [
+            64,
+            48.9,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "4-pin connector aligned with the Pi 4 PoE header, 6.14 from upper mount center."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Socket gap envelope."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "Underside capacitor A",
+          "shape": "cylinder",
+          "min_mm": [
+            56.4,
+            27,
+            -6
+          ],
+          "max_mm": [
+            64.8,
+            35.4,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Circular underside capacitor outline in reflected back photograph, scaled using the 65 x 56.5 PCB."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Capacitor height estimated from typical pictured package, not calibrated in Z."
+          }
+        },
+        {
+          "name": "Underside capacitor B",
+          "shape": "cylinder",
+          "min_mm": [
+            56.4,
+            15.900000000000002,
+            -6
+          ],
+          "max_mm": [
+            64.8,
+            24.3,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Circular underside capacitor outline in reflected back photograph, scaled using the 65 x 56.5 PCB."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Capacitor height estimated from typical pictured package, not calibrated in Z."
+          }
+        },
+        {
+          "name": "Planar transformer underside",
+          "shape": "box",
+          "min_mm": [
+            0.4,
+            16.2,
+            -3.2
+          ],
+          "max_mm": [
+            22,
+            32.5,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Reflected outline x=473..660 px, y=319..458."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "3.2 mm underside transformer projection estimated."
+          }
+        },
+        {
+          "name": "Underside rectifier row",
+          "shape": "box",
+          "min_mm": [
+            17,
+            39.2,
+            -2.2
+          ],
+          "max_mm": [
+            39.5,
+            48,
+            0
+          ],
+          "xy": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Row of five black packages beneath the GPIO connector; bounding outline."
+          },
+          "z": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "2.2 mm provisional height."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "HAT mount 1",
+          "center_mm": [
+            3.5,
+            3.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6
+        },
+        {
+          "name": "HAT mount 2",
+          "center_mm": [
+            61.5,
+            3.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6
+        },
+        {
+          "name": "HAT mount 3",
+          "center_mm": [
+            3.5,
+            52.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6
+        },
+        {
+          "name": "HAT mount 4",
+          "center_mm": [
+            61.5,
+            52.5
+          ],
+          "diameter_mm": 2.75,
+          "kind": "board-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "65 width, 58 x 49 pitch, Ø2.75; 3.5 insets inferred from outline; top edge has extra 0.5 mm. Conservative alignment uses Pi 4 hole frame."
+          },
+          "land_diameter_mm": 6
+        },
+        {
+          "name": "Fan airway",
+          "center_mm": [
+            35.3,
+            24.5
+          ],
+          "diameter_mm": 22.2,
+          "kind": "component-through",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "bottom-photo",
+            "basis": "photo-estimate",
+            "detail": "Fan opening is visible from underside; diameter and center estimated from the board outline. This is an airflow opening, not a mount."
+          }
+        }
+      ],
+      "ports": [],
+      "pins": [],
+      "notes": [
+        "The drawing is a plan view; fan, transformer and underside Z geometry are approximate planning aids. Fan height includes screw-head envelope.",
+        "Hardware revisions and spacer kits differ. Use the measured spacer gap and fan/transformer heights for enclosure sizing, and allow clearance for fan airflow and wiring."
+      ]
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "raspberry-pi-4b-poe",
+      "name": "Raspberry Pi 4B + PoE HAT",
+      "aliases": [
+        "rpi4",
+        "raspi",
+        "pi4",
+        "poe",
+        "hat",
+        "stack",
+        "fan",
+        "ラズパイ4"
+      ],
+      "title_size": "Pi 4 + fan stack",
+      "hint": "Mounted on the Pi 4's four 58 x 49 hole centers. Default spacer gap 8 mm; fan and transformer height estimates are adjustable. Connector access is inherited from Pi 4.",
+      "board_id": "raspberry-pi-4b",
+      "hat_id": "raspberry-pi-poe-hat",
+      "default_gap_mm": 8,
+      "default_fan_height_mm": 8.5,
+      "default_transformer_height_mm": 7,
+      "gap_evidence": "Distributor lists 8 mm standoffs for the revised PoE HAT. Measure the individual kit.",
+      "spacer_diameter_mm": 5.5,
+      "spacer_evidence": "5.5 mm provisional round envelope for mounting spacers; not a screw standard or verified hardware dimension."
+    },
+    {
+      "id": "raspberry-pi-4b-poe-plus",
+      "name": "Raspberry Pi 4B + PoE+ HAT",
+      "aliases": [
+        "rpi4",
+        "raspi",
+        "pi4",
+        "poe",
+        "hat",
+        "stack",
+        "fan",
+        "ラズパイ4"
+      ],
+      "title_size": "Pi 4 + fan stack",
+      "hint": "Mounted on the Pi 4's four 58 x 49 hole centers. Default spacer gap 9 mm; fan and transformer height estimates are adjustable. Connector access is inherited from Pi 4.",
+      "board_id": "raspberry-pi-4b",
+      "hat_id": "raspberry-pi-poe-plus-hat",
+      "default_gap_mm": 9,
+      "default_fan_height_mm": 8.5,
+      "default_transformer_height_mm": 6.5,
+      "gap_evidence": "Community report of 9 mm spacers; identify and measure your supplied spacers.",
+      "spacer_diameter_mm": 5.5,
+      "spacer_evidence": "5.5 mm provisional round envelope for mounting spacers; not a screw standard or verified hardware dimension."
+    }
+  ]
+}

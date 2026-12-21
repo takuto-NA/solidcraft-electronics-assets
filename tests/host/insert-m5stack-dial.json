@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-dial"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-dial",
+        "body_count": 6,
+        "port_count": 4
+      }
+    },
+    "model": {
+      "body_count": 6
+    }
+  }
+}

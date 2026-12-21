@@ -1,0 +1,21 @@
+{
+  "entry": "dimensions",
+  "params": {
+    "asset_id": "m5stack-dial"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-dial",
+        "reference_size_mm": [
+          51,
+          51,
+          32.3
+        ]
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

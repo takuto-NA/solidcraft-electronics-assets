@@ -1,0 +1,18 @@
+{
+  "entry": "port-access",
+  "params": {
+    "asset_id": "m5stack-unit-angle-u005",
+    "access_mode": "sketch",
+    "margin_mm": 0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "representation": "port-access"
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

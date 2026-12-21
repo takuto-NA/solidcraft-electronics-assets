@@ -1,0 +1,1093 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "m5stack-atom-lite",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack ATOM Lite (C008)",
+      "aliases": [
+        "m5 atom",
+        "atom",
+        "m5atom",
+        "C008",
+        "アトム"
+      ],
+      "title_size": "24 x 24 x 9.5 mm",
+      "hint": "24 x 24 x 9.5 housing. Center rear M2 reference at (12,12), depth unknown. USB-C and Grove access on -Y; rear expansion pins.",
+      "frame": "Lower-left housing corner viewed from top button/display; rear Z=0, edge with USB-C/Grove -Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/ATOM%20Lite/model%20size.jpg",
+          "locator": "Manufacturer Model Size drawing linked from product docs."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/Atom-Lite?sub_id=null",
+          "locator": "Manufacturer product size, port and mounting description."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            24,
+            24,
+            9.5
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "24 x 24 published, corner R≈3."
+          },
+          "z": {
+            "source": "product",
+            "basis": "published",
+            "detail": "Specifications height 9.5."
+          },
+          "radius_mm": 3
+        }
+      ],
+      "holes": [
+        {
+          "name": "Central M2 fixing",
+          "center_mm": [
+            12,
+            12
+          ],
+          "diameter_mm": 2,
+          "kind": "thread-nominal",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Rear 12 from two edges; M2 designation from product description or shared manufacturer size drawing. Thread depth unknown."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            7.3,
+            5.7
+          ],
+          "max_uv_mm": [
+            16.7,
+            9.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB-C centered above Grove, outer frame from dimensioned side projection."
+          }
+        },
+        {
+          "name": "Grove access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            5.9,
+            0
+          ],
+          "max_uv_mm": [
+            18.1,
+            6.2
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Edge cutout beneath USB, outer rectangle."
+          }
+        },
+        {
+          "name": "Rear GPIO socket row left",
+          "axis": "-z",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            3,
+            2.7
+          ],
+          "max_uv_mm": [
+            6.2,
+            15.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view reflected into top-side frame, grouped connector region."
+          }
+        },
+        {
+          "name": "Rear GPIO socket row right",
+          "axis": "-z",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            17.8,
+            2.7
+          ],
+          "max_uv_mm": [
+            21,
+            14.3
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view, grouped opening rectangle; nominal width only."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "Solid shell envelope with approximate corner radius. Rear screw reference uses nominal M2 circle, depth unverified. Cable mating blocks are generated from reference access rectangles."
+      ]
+    },
+    {
+      "id": "m5stack-atom-matrix",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack ATOM Matrix (C008-B)",
+      "aliases": [
+        "m5 atom",
+        "atom",
+        "m5atom",
+        "C008-B",
+        "アトム"
+      ],
+      "title_size": "24 x 24 x 13.8 mm",
+      "hint": "24 x 24 x 13.8 housing. Center rear M2 reference at (12,12), depth unknown. USB-C and Grove access on -Y; rear expansion pins.",
+      "frame": "Lower-left housing corner viewed from top button/display; rear Z=0, edge with USB-C/Grove -Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1228/c008b-model-size.pdf",
+          "locator": "Manufacturer Model Size drawing linked from product docs."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/Atom-Matrix",
+          "locator": "Manufacturer product size, port and mounting description."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            24,
+            24,
+            13.8
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "24 x 24 published, corner R≈3."
+          },
+          "z": {
+            "source": "product",
+            "basis": "published",
+            "detail": "Specifications height 13.8."
+          },
+          "radius_mm": 3
+        },
+        {
+          "name": "Button face envelope",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            2.1,
+            2.1,
+            13.8
+          ],
+          "max_mm": [
+            21.9,
+            21.9,
+            13.9
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Button face from front-view perimeter."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Peak 13.9, housing 13.8 according to side view."
+          },
+          "radius_mm": 1
+        }
+      ],
+      "holes": [
+        {
+          "name": "Central M2 fixing",
+          "center_mm": [
+            12,
+            12
+          ],
+          "diameter_mm": 2,
+          "kind": "thread-nominal",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø2 callout, center inferred by symmetric 24 x 24 outline; product describes M2."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            7.3,
+            5.8
+          ],
+          "max_uv_mm": [
+            16.7,
+            9.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB-C centered above Grove, outer frame from dimensioned side projection."
+          }
+        },
+        {
+          "name": "Grove access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            5.9,
+            0
+          ],
+          "max_uv_mm": [
+            18.1,
+            6.3
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Edge cutout beneath USB, outer rectangle."
+          }
+        },
+        {
+          "name": "Rear GPIO socket row left",
+          "axis": "-z",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            3,
+            2.7
+          ],
+          "max_uv_mm": [
+            6.2,
+            15.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view reflected into top-side frame, grouped connector region."
+          }
+        },
+        {
+          "name": "Rear GPIO socket row right",
+          "axis": "-z",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            17.8,
+            2.7
+          ],
+          "max_uv_mm": [
+            21,
+            14.3
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view, grouped opening rectangle; nominal width only."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "Solid shell envelope with approximate corner radius. Rear screw reference uses nominal M2 circle, depth unverified. Cable mating blocks are generated from reference access rectangles."
+      ]
+    },
+    {
+      "id": "m5stack-atoms3-lite",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack AtomS3-Lite",
+      "aliases": [
+        "m5 atom",
+        "atom",
+        "m5atom",
+        "C124",
+        "アトム"
+      ],
+      "title_size": "24 x 24 x 9.5 mm",
+      "hint": "24 x 24 x 9.5 housing. Center rear M2 reference at (12,12), depth unknown. USB-C and Grove access on -Y; rear expansion pins.",
+      "frame": "Lower-left housing corner viewed from top button/display; rear Z=0, edge with USB-C/Grove -Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/core/AtomS3%20Lite/img-1ff0758c-2ca5-4cb8-adb8-b52d55af34a8.png",
+          "locator": "Manufacturer Model Size drawing linked from product docs."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/AtomS3-Lite?sub_id=null",
+          "locator": "Manufacturer product size, port and mounting description."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            24,
+            24,
+            9.5
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "24 x 24 published, corner R≈3."
+          },
+          "z": {
+            "source": "product",
+            "basis": "published",
+            "detail": "Specifications height 9.5."
+          },
+          "radius_mm": 3
+        }
+      ],
+      "holes": [
+        {
+          "name": "Central M2 fixing",
+          "center_mm": [
+            12,
+            12
+          ],
+          "diameter_mm": 2,
+          "kind": "thread-nominal",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Rear 12 from two edges; M2 designation from product description or shared manufacturer size drawing. Thread depth unknown."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            7.3,
+            5.7
+          ],
+          "max_uv_mm": [
+            16.7,
+            9.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "USB-C centered above Grove, outer frame from dimensioned side projection."
+          }
+        },
+        {
+          "name": "Grove access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            5.9,
+            0
+          ],
+          "max_uv_mm": [
+            18.1,
+            6.2
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Edge cutout beneath USB, outer rectangle."
+          }
+        },
+        {
+          "name": "Rear GPIO socket row left",
+          "axis": "-z",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            3,
+            2.7
+          ],
+          "max_uv_mm": [
+            6.2,
+            15.8
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view reflected into top-side frame, grouped connector region."
+          }
+        },
+        {
+          "name": "Rear GPIO socket row right",
+          "axis": "-z",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            17.8,
+            2.7
+          ],
+          "max_uv_mm": [
+            21,
+            14.3
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view, grouped opening rectangle; nominal width only."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "Solid shell envelope with approximate corner radius. Rear screw reference uses nominal M2 circle, depth unverified. Cable mating blocks are generated from reference access rectangles.",
+        "The vendor page links the same diagram as ATOM Lite. Shared rear and port geometry is provisional for this SKU."
+      ]
+    },
+    {
+      "id": "m5stack-atoms3",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack AtomS3 (C123)",
+      "aliases": [
+        "m5 atom",
+        "atom",
+        "m5atom",
+        "C123",
+        "アトム"
+      ],
+      "title_size": "24 x 24 x 12.9 mm",
+      "hint": "24 x 24 x 12.9 housing. Mount dimensions not in drawing. USB and Grove access on adjacent edges.",
+      "frame": "Bottom Z=0, screen up, USB -X, Grove -Y as interpreted from projections.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/core/AtomS3/img-abe8d8b0-3d8c-4f42-a84a-093bfed0aa38.png",
+          "locator": "Manufacturer Model Size drawing linked from product docs."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/AtomS3",
+          "locator": "Manufacturer product size, port and mounting description."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            24,
+            24,
+            12.9
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "24 x 24 published, corner R≈3."
+          },
+          "z": {
+            "source": "product",
+            "basis": "published",
+            "detail": "Specifications height 12.9."
+          },
+          "radius_mm": 3
+        }
+      ],
+      "holes": [],
+      "ports": [
+        {
+          "name": "USB-C side access",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            13.2,
+            2
+          ],
+          "max_uv_mm": [
+            19.8,
+            5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Side view on low-resolution official Model Size image. Opening Y/Z approximate."
+          }
+        },
+        {
+          "name": "Grove access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            5.8,
+            1.4
+          ],
+          "max_uv_mm": [
+            20,
+            10.6
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "End view approximate opening; verify relative orientation on actual device."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "Solid shell envelope with approximate corner radius. Rear screw reference uses nominal M2 circle, depth unverified. Cable mating blocks are generated from reference access rectangles.",
+        "Small official image has few callouts. Port placement is provisional."
+      ]
+    },
+    {
+      "id": "m5stack-core2-v1-1",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack Core2 v1.1",
+      "aliases": [
+        "core2",
+        "m5 core",
+        "m5stack core2",
+        "コア2"
+      ],
+      "title_size": "54 x 54 x 16.5 mm",
+      "hint": "54 x 54 x 16.5 shell. Rear 4 x Ø3.2 on 44 x 44 (5/49 edge offsets), Ø2.7 keyhole neck. USB-C/Grove -X. Rear hole depths not published.",
+      "frame": "Lower-left corner looking at the screen. Screen +Z; USB/Grove -X; rear face Z=0.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/core/Core2%20v1.1/img-7deeba31-ce3d-4118-8351-e3f787147e97.jpg",
+          "locator": "Manufacturer orthographic Model Size drawing."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/Core2_v1.1",
+          "locator": "Product specifications."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            54,
+            54,
+            16.5
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "54 x 54 printed, R≈5 from outline."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "16.5 overall."
+          },
+          "radius_mm": 5
+        }
+      ],
+      "holes": [
+        {
+          "name": "Rear fastener access 1",
+          "center_mm": [
+            5,
+            5
+          ],
+          "diameter_mm": 3.2,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø3.2-4, 44 x 44 and 5 offset; shell access depth unknown."
+          }
+        },
+        {
+          "name": "Rear fastener access 2",
+          "center_mm": [
+            49,
+            5
+          ],
+          "diameter_mm": 3.2,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø3.2-4, 44 x 44 and 5 offset; shell access depth unknown."
+          }
+        },
+        {
+          "name": "Rear fastener access 3",
+          "center_mm": [
+            5,
+            49
+          ],
+          "diameter_mm": 3.2,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø3.2-4, 44 x 44 and 5 offset; shell access depth unknown."
+          }
+        },
+        {
+          "name": "Rear fastener access 4",
+          "center_mm": [
+            49,
+            49
+          ],
+          "diameter_mm": 3.2,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø3.2-4, 44 x 44 and 5 offset; shell access depth unknown."
+          }
+        },
+        {
+          "name": "Rear keyhole narrow datum",
+          "center_mm": [
+            27,
+            49
+          ],
+          "diameter_mm": 2.7,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø2.7 callout at upper central keyhole; circle is the neck datum."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C access",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            22.3,
+            6.2
+          ],
+          "max_uv_mm": [
+            31.8,
+            10.1
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Left-side opening calibrated to 54 x 16.5 side view."
+          }
+        },
+        {
+          "name": "Grove access",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            7.7,
+            4.5
+          ],
+          "max_uv_mm": [
+            18.7,
+            12
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Same side lower connector border."
+          }
+        },
+        {
+          "name": "microSD access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            14,
+            7.3
+          ],
+          "max_uv_mm": [
+            27,
+            11.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "View above front in first-angle layout, card slot; access edge inferred from projection."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "Four rear Ø3.2 openings are not confirmed tapped threads. Their locations and the keyhole's narrow datum can be inserted as sketches; depths and internal geometry are unknown."
+      ]
+    },
+    {
+      "id": "m5stack-basic-v2-6",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack Basic v2.6 (K001-V26)",
+      "aliases": [
+        "basic",
+        "m5core",
+        "k001",
+        "M5Stack"
+      ],
+      "title_size": "54 x 54 x 17.2 mm max",
+      "hint": "54 x 54 x 17 shell, 17.2 with buttons; R5; two rear M3 positions at (5,5) and (49,5). USB-C/Grove -X.",
+      "frame": "Lower-left corner viewed from display. Rear Z=0, display +Z, USB/Grove -X.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/BASIC%20v2.6/module%20size.jpg",
+          "locator": "Basic v2.6 manufacturer size drawing."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/Basic_v2.6",
+          "locator": "Product specifications."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            54,
+            54,
+            17
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "54 x 54 and R5."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Body 17."
+          },
+          "radius_mm": 5
+        },
+        {
+          "name": "Front button envelope",
+          "shape": "box",
+          "min_mm": [
+            11,
+            3,
+            17
+          ],
+          "max_mm": [
+            43,
+            9,
+            17.2
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Grouped range of three button caps."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "17.2 total with buttons."
+          }
+        }
+      ],
+      "holes": [
+        {
+          "name": "Rear M3 left",
+          "center_mm": [
+            5,
+            5
+          ],
+          "diameter_mm": 3,
+          "kind": "thread-nominal",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "M3 x2, centers 44 apart, 5 above edge."
+          }
+        },
+        {
+          "name": "Rear M3 right",
+          "center_mm": [
+            49,
+            5
+          ],
+          "diameter_mm": 3,
+          "kind": "thread-nominal",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "As left."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C access",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            22.3,
+            6
+          ],
+          "max_uv_mm": [
+            31.8,
+            10
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Left-side port view."
+          }
+        },
+        {
+          "name": "Grove access",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            8,
+            4
+          ],
+          "max_uv_mm": [
+            18.5,
+            11.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Left-side Grove border."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "Nominal rear M3 fixing axes; engagement depth unknown. Other contacts and side controls are represented by the case envelope."
+      ]
+    },
+    {
+      "id": "m5stack-stickc-plus2",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack StickC Plus2",
+      "aliases": [
+        "m5stickc",
+        "stickc plus2",
+        "stickc",
+        "stick"
+      ],
+      "title_size": "24 x 48 x 13.5 mm",
+      "hint": "24 x 48 x 13.5, R3. Rear centers 16 apart, lines 4.5 and 9.4 from end; diameters not shown. USB-C/Grove -Y, HAT expansion +Y.",
+      "frame": "Lower-left corner when looking at screen, rear Z=0, screen +Z, USB/Grove edge -Y.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/m5stickc_plus/%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+          "locator": "Model Size image linked from Plus2, shared with StickC Plus."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/core/StickC-Plus2",
+          "locator": "Product specifications."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            24,
+            48,
+            13.5
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "24 x 48 and R3 in shared drawing."
+          },
+          "z": {
+            "source": "product",
+            "basis": "published",
+            "detail": "13.5 product size."
+          },
+          "radius_mm": 3
+        }
+      ],
+      "holes": [
+        {
+          "name": "Rear hole center 1",
+          "center_mm": [
+            4,
+            4.5
+          ],
+          "diameter_mm": null,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "16 pitch, 4.5/9.4 offsets; diagram does not specify hole diameter."
+          }
+        },
+        {
+          "name": "Rear hole center 2",
+          "center_mm": [
+            20,
+            4.5
+          ],
+          "diameter_mm": null,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "16 pitch, 4.5/9.4 offsets; diagram does not specify hole diameter."
+          }
+        },
+        {
+          "name": "Rear hole center 3",
+          "center_mm": [
+            4,
+            9.4
+          ],
+          "diameter_mm": null,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "16 pitch, 4.5/9.4 offsets; diagram does not specify hole diameter."
+          }
+        },
+        {
+          "name": "Rear hole center 4",
+          "center_mm": [
+            20,
+            9.4
+          ],
+          "diameter_mm": null,
+          "kind": "reference",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "16 pitch, 4.5/9.4 offsets; diagram does not specify hole diameter."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "USB-C access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            7.4,
+            9
+          ],
+          "max_uv_mm": [
+            16.6,
+            12.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "End-view upper opening."
+          }
+        },
+        {
+          "name": "Grove access",
+          "axis": "-y",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            5.8,
+            2
+          ],
+          "max_uv_mm": [
+            18.2,
+            9
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "End-view lower opening."
+          }
+        },
+        {
+          "name": "HAT expansion access",
+          "axis": "+y",
+          "plane_mm": 48,
+          "min_uv_mm": [
+            1.2,
+            2
+          ],
+          "max_uv_mm": [
+            22.8,
+            5.9
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Opposite-end connector span; orientation from projections."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "Plus2 docs link the earlier StickC Plus image. Treat port positions and rear fixing centers as shared-drawing preview; product size is published for Plus2."
+      ]
+    }
+  ],
+  "assemblies": []
+}

@@ -1,0 +1,10 @@
+{
+  "entry": "port-access",
+  "params": {
+    "asset_id": "m5stack-unit-angle-u005",
+    "travel_mm": -1
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

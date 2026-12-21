@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "raspberry-pi-5"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "raspberry-pi-5",
+        "body_count": 18,
+        "port_count": 8
+      }
+    },
+    "model": {
+      "body_count": 18
+    }
+  }
+}

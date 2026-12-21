@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-core2-v1-1"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-core2-v1-1",
+        "body_count": 1,
+        "port_count": 3
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

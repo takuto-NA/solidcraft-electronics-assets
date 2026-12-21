@@ -1,0 +1,18 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "raspberry-pi-poe-plus-hat"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "raspberry-pi-poe-plus-hat",
+        "body_count": 12,
+        "port_count": 0
+      }
+    },
+    "model": {
+      "body_count": 12
+    }
+  }
+}

@@ -17,4 +17,4 @@ The catalog packs in `catalog/` are the source of truth. The Rust build embeds t
 
 Run Cargo formatting, native tests and Clippy, then `python tools/build.py --check` on the supported SolidCraft version. Add host cases for each new reference under `tests/host`. For mounting patterns, inspect the exact holes and their axes after creating the model. For stacks, evaluate the combined range and confirm the modeled bodies do not unintentionally overlap in the nominal configuration.
 
-Only the manifest and WebAssembly component belong in the release ZIP.
+The release ZIP contains the manifest, WebAssembly component and the icons declared by the manifest.

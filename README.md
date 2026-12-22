@@ -2,7 +2,7 @@
 
 An offline, data-driven plugin for designing enclosures, brackets and panels around development boards and electronic modules.
 
-**Download** [electronics-assets-0.2.0.zip](https://github.com/takuto-NA/solidcraft-electronics-assets/releases/download/v0.2.0/electronics-assets-0.2.0.zip) · [Catalog and source evidence](docs/catalog.md) · [日本語](#日本語)
+**Download** [electronics-assets-0.3.0.zip](https://github.com/takuto-NA/solidcraft-electronics-assets/releases/download/v0.3.0/electronics-assets-0.3.0.zip) · [Catalog and source evidence](docs/catalog.md) · [日本語](#日本語)
 
 ## What you can insert
 
@@ -42,19 +42,19 @@ These previews were rendered from the generated SolidCraft bodies and sketches.
 Requires SolidCraft 0.68.0 or later.
 
 1. Download the release ZIP and choose **Preferences → Plugins → Install plugin** in SolidCraft. You can also use the public GitHub repository URL in the install dialog when URL installation is available.
-2. On the Model tab, use **Electronics** in the Plugins group. Search by product name or SKU and choose a reference. Enter its position, and for the Dial or PoE stack adjust the panel or mounting heights. Click Insert.
-3. Use **Electronics mounting pattern**, **Electronics port access**, **Electronics pin positions** and **Electronics dimensions** from the Plugins menu. The port access tool offers either a rectangle in the connector-face plane or a volume swept outward by the travel you enter.
+2. On the Model tab, click **Electronics** in the Plugins group. Select a product or filter the catalog by model or SKU, then click **Insert**. The selected Dial or PoE stack shows its applicable fit dimensions. Open **Placement** to set the rotation and offsets.
+3. Open the **Electronics tools** dropdown for **Sketch mounting holes**, **Create port access**, **Sketch pin positions** and **View dimensions**. The port access tool offers either a rectangle in the connector-face plane or a volume swept outward by the travel you enter.
 4. Build or move your enclosure relative to the named component and use SolidCraft's interference inspection. Hide or remove the separate access component when finished.
 
 Most devices use the lower-left PCB or housing corner at underside Z=0. The M5Dial uses the center of the nominal Ø45 opening at the front face of the panel (Z=0). Its head projects upward and its barrel and rear connectors downwards. The catalog records the exact axis orientation for each model.
 
 ### Making an enclosure from the references
 
-Choose the same product, Rotation about Z and X/Y datum for the model and its references. For a mounting sketch, set Offset Z so the catalog mounting plane lands on the enclosure face you want to cut. Set **Create in → Active component** to create the sketch inside your case component. You can then extrude its circles as a cut.
+Choose the same product, then open **Placement** to match the rotation and X/Y datum of the model and its references. For a mounting sketch, set Offset Z so the catalog mounting plane lands on the enclosure face you want to cut. Set **Create in → Active component** to create the sketch inside your case component. You can then extrude its circles as a cut.
 
 The default diameter is the catalog's bore or nominal thread. Use **Hole diameter override** to specify a different screw clearance or pilot hole. For example, a Unit Angle has two Ø5 mounting bores. A panel using M4 bolts can use Ø4.4 circles at the same centers. The command result includes the generated centers and diameters.
 
-An active-component **Electronics port access** volume can be used as a SolidCraft Combine cut tool. First inspect its interference with the case, then combine it with the case body using Cut. Keeping the tool enables a second clearance check before hiding it.
+An active-component **Create port access** volume can be used as a SolidCraft Combine cut tool. First inspect its interference with the case, then combine it with the case body using Cut. Keeping the tool enables a second clearance check before hiding it.
 
 A nominal thread mark only locates the intended screw. Unknown hole depths remain unspecified, and the shell remains a solid reference. Most connector shells are rectangular occupancy envelopes. The port access tool positions a separate reference for the opening or mating space. Confirm actual connector depth, part variation, fit and cable/fan clearance for tight cases.
 
@@ -78,7 +78,7 @@ python tools/build.py --check --cli solidcraft-cli
 
 The installable ZIP and its SHA-256 checksum are in `dist/`. Host cases run in scratch designs. See [contributing](CONTRIBUTING.md) for adding dimensions and checking geometry.
 
-Version 0.2.0 passed all 8 Rust unit tests and 40 SolidCraft 0.68.0 host cases. Tests include rotated models and Pi 4 stacks, a rotated Unit Angle M4 mounting pattern in the active component, and rotated connector access. Exact solid inspection confirmed the modeled Pi 4/Pi 5 and Unit Angle mounting bores, the stack heights, and zero internal intersections for both default Pi 4 HAT stacks. These checks concern the generated reference geometry.
+Version 0.3.0 passed all 10 Rust unit tests and 40 SolidCraft 0.68.0 host cases. Desktop interaction checks confirmed the two ribbon buttons, four dropdown actions, folded placement fields, and product-specific fields for Dial, PoE+ and Unit Angle. Geometry tests cover rotated models and Pi stacks, a rotated Unit Angle M4 mounting pattern in the active component, and rotated connector access. Exact solid inspection confirmed the modeled Pi 4/Pi 5 and Unit Angle mounting bores, the stack heights, and zero internal intersections for both default Pi 4 HAT stacks.
 
 ## 日本語
 
@@ -90,9 +90,9 @@ Version 0.2.0 passed all 8 Rust unit tests and 40 SolidCraft 0.68.0 host cases. 
 - Raspberry Pi 4 / 5 および Pi 4 + 公式PoE HAT / PoE+ HAT（組立高さの調整、基板固定穴、コネクタ周囲の干渉確認）
 - ESP32開発基板など
 
-リリースZIPをSolidCraftのプラグイン設定からインストールします。Modelタブの **Electronics** を開くと機種を検索できます。取付穴のスケッチと端子アクセス用のスケッチ・余裕領域はPluginsメニューから挿入できます。
+リリースZIPをSolidCraftのプラグイン設定からインストールします。Modelタブには **Electronics** と **Electronics tools** の2つのボタンが表示されます。Electronicsで機種を選んでモデルを挿入し、Electronics toolsから取付穴・端子アクセス・ピン位置・寸法確認を選べます。
 
-v0.2.0では0°・90°・180°・−90°の向きを指定できます。取付穴径の上書きと、ケースを編集中のコンポーネントへのスケッチ・端子アクセス形状の直接作成にも対応しました。同じ製品・向き・基準位置を指定すれば、ケース側の加工にそのまま使えます。
+取付穴径は上書きでき、ケースを編集中のコンポーネントへスケッチ・端子アクセス形状を直接作成できます。必要なときに **Placement** を開くと、0°・90°・180°・−90°の向きと基準位置を指定できます。同じ製品・向き・基準位置を指定すれば、ケース側の加工にそのまま使えます。
 
 メーカー図面の明記寸法、図面・写真からの概算、設計上の仮定をデータに区別して保存しています。PoE HATのスペーサーやファンの高さは現物に合わせて調整できます。
 

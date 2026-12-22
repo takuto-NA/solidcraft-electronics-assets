@@ -53,9 +53,12 @@ impl Row {
 }
 
 fn length(title: &str, min: f64, max: f64, default: Option<f64>, description: &str) -> Value {
-    let mut field = json!({"type":"number","title":title,"minimum":min,"maximum":max,"unit":"mm","description":description});
+    let mut field = json!({"type":"number","title":title,"minimum":min,"maximum":max,"unit":"mm"});
     if let Some(default) = default {
         field["default"] = json!(default);
+    }
+    if !description.is_empty() {
+        field["description"] = json!(description);
     }
     field
 }
@@ -73,7 +76,11 @@ fn position(properties: &mut Map<String, Value>) {
                 -100_000.0,
                 100_000.0,
                 Some(0.0),
-                "Translate the catalog datum in the active component's coordinates.",
+                if key == "x_mm" {
+                    "Location of the catalog datum in the active component's coordinates."
+                } else {
+                    ""
+                },
             ),
         );
     }
@@ -91,26 +98,16 @@ fn picker_entry(rows: &[Row], entry: &str, title: &str, description: &str) -> Va
         .collect::<Vec<_>>();
     let mut properties = Map::new();
     properties.insert(
-        "model_filter".into(),
+        "asset_id".into(),
         json!({
-            "type":"string","title":"Search model or SKU","default":"","maxLength":128
+            "type":"string","title":"Product","oneOf":options,
+            "x-solidcraft-help":"https://github.com/takuto-NA/solidcraft-electronics-assets/blob/main/docs/catalog.md"
         }),
     );
-    properties.insert("asset_id".into(),json!({
-        "type":"string","title":"Product","oneOf":options,
-        "x-solidcraft-help":"https://github.com/takuto-NA/solidcraft-electronics-assets/blob/main/docs/catalog.md"
-    }));
     properties.insert(
-        "rotation_deg".into(),
+        "model_filter".into(),
         json!({
-            "type":"string","title":"Rotation about Z","default":"0",
-            "description":"Rotate around the catalog datum, viewed from above.",
-            "oneOf":[
-                {"const":"0","title":"0° (catalog orientation)"},
-                {"const":"90","title":"+90°"},
-                {"const":"180","title":"180°"},
-                {"const":"-90","title":"−90°"}
-            ]
+            "type":"string","title":"Filter by model or SKU","default":"","maxLength":128
         }),
     );
     if entry == "insert" {
@@ -155,9 +152,11 @@ fn picker_entry(rows: &[Row], entry: &str, title: &str, description: &str) -> Va
         ] {
             let mut field = length(label, 0.5, 50.0, None, about);
             field["x-solidcraft-visible-when"] = matches_any(&stacks);
-            field["x-solidcraft-defaults"] = json!(rows.iter().filter_map(|row| {
-                row.stack.map(|stack| json!({"when":{"field":"asset_id","eq":row.id},"value":stack[index]}))
-            }).collect::<Vec<_>>());
+            field["x-solidcraft-defaults"] = json!(
+                rows.iter()
+                    .filter_map(|row| { row.stack.map(|stack| json!({"when":{"field":"asset_id","eq":row.id},"value":stack[index]})) })
+                    .collect::<Vec<_>>()
+            );
             properties.insert(key.into(), field);
         }
     }
@@ -182,16 +181,6 @@ fn picker_entry(rows: &[Row], entry: &str, title: &str, description: &str) -> Va
                 "Adds this amount to each selected circle radius.",
             ),
         );
-    }
-    if matches!(entry, "mounting" | "port-access" | "pins") {
-        properties.insert("reference_target".into(), json!({
-            "type":"string","title":"Create in","default":"component",
-            "description":"Create in the active component to use the reference geometry directly for enclosure cuts.",
-            "oneOf":[
-                {"const":"component","title":"Separate reference component"},
-                {"const":"active","title":"Active component"}
-            ]
-        }));
     }
     if entry == "port-access" {
         properties.insert(
@@ -229,23 +218,62 @@ fn picker_entry(rows: &[Row], entry: &str, title: &str, description: &str) -> Va
             ),
         );
     }
+    if matches!(entry, "mounting" | "port-access" | "pins") {
+        properties.insert(
+            "reference_target".into(),
+            json!({
+                "type":"string","title":"Create in","default":"component",
+                "description":"Create in the active component to use the reference geometry directly for enclosure cuts.",
+                "oneOf":[
+                    {"const":"component","title":"Separate reference component"},
+                    {"const":"active","title":"Active component"}
+                ]
+            }),
+        );
+    }
+    // Most users can insert a model or reference at its catalog datum.
+    // Keep placement available as one folded section; its values are still
+    // part of the ordinary command schema and are saved with the inserted asset.
+    properties.insert(
+        "rotation_deg".into(),
+        json!({
+            "type":"string","title":"Rotation about Z","default":"0",
+            "description":"Rotate around the catalog datum, viewed from above.",
+            "oneOf":[
+                {"const":"0","title":"0° (catalog orientation)"},
+                {"const":"90","title":"+90°"},
+                {"const":"180","title":"180°"},
+                {"const":"-90","title":"−90°"}
+            ],
+            "x-solidcraft-section":if entry == "dimensions" {"Orientation"} else {"Placement"},
+            "x-solidcraft-section-open":false
+        }),
+    );
     if entry != "dimensions" {
         position(&mut properties);
     }
-    let mut slots = vec![json!({"kind":"menu","name":title})];
-    if entry == "insert" {
-        slots.push(json!({"kind":"ribbon","name":"Electronics"}));
-    }
-    json!({
+    let submit = match entry {
+        "dimensions" => "View dimensions",
+        "mounting" | "pins" => "Create sketch",
+        "port-access" => "Create",
+        _ => "Insert",
+    };
+    let mut declaration = json!({
         "name":entry,"effect":if entry == "dimensions" {"read"} else {"edit"},
-        "dialog_hook":true,"slots":slots,
+        "dialog_hook":true,
         "input_schema":{
             "type":"object","title":title,"description":description,
             "additionalProperties":false,"required":["asset_id"],"properties":properties,
             "x-solidcraft-field-order":"declared",
-            "x-solidcraft-submit-label":if entry=="dimensions" {"Read dimensions"} else {"Insert"}
+            "x-solidcraft-sections":"collapsible",
+            "x-solidcraft-submit-label":submit
         }
-    })
+    });
+    if entry == "insert" {
+        declaration["slots"] = json!([{"kind":"ribbon","name":"Model","label":"Electronics"}]);
+        declaration["input_schema"]["x-solidcraft-icon"] = json!("icons/electronics-model.svg");
+    }
+    declaration
 }
 
 pub fn manifest() -> Result<Value> {
@@ -255,31 +283,31 @@ pub fn manifest() -> Result<Value> {
         picker_entry(
             &rows,
             "insert",
-            "Insert electronics reference",
-            "Select the exact product. Native reference bodies include documented mounting bores, approximate protrusions and connector-face sketches.",
+            "Insert electronics model",
+            "Choose the product to preview its mechanical reference geometry.",
         ),
         picker_entry(
             &rows,
             "dimensions",
-            "Electronics dimensions",
+            "View dimensions",
             "Read the sources, nominal dimensions, uncertain dimensions, connector positions and reference extents.",
         ),
         picker_entry(
             &rows,
             "mounting",
-            "Electronics mounting pattern",
+            "Sketch mounting holes",
             "Sketch mounting holes or panel cutouts. Nominal threads and unknown depths remain reference geometry.",
         ),
         picker_entry(
             &rows,
             "port-access",
-            "Electronics port access",
+            "Create port access",
             "Insert plane rectangles or straight clearance volumes for an enclosure's port openings.",
         ),
         picker_entry(
             &rows,
             "pins",
-            "Electronics pin positions",
+            "Sketch pin positions",
             "Sketch documented header row centers and drill circles where diameter is known.",
         ),
     ];
@@ -298,7 +326,13 @@ pub fn manifest() -> Result<Value> {
                 "sketch.point","sketch.rectangle.rounded","sketch.rectangle.two_point",
                 "solid.box","solid.cylinder","solid.extrude"
             ],
-            "entries":entries,"data_format":1,
+            "entries":entries,
+            "ribbon_groups":[{
+                "label":"Electronics tools",
+                "icon":"icons/electronics-tools.svg",
+                "entries":["mounting","port-access","pins","-","dimensions"]
+            }],
+            "data_format":1,
             "limits":{"fuel":500000000,"memory_mib":32,"deadline_ms":5000,"host_calls":256}
         }
     }))

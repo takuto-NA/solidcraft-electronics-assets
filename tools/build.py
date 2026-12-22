@@ -55,13 +55,17 @@ def main():
     manifest = subprocess.check_output([str(TARGET / "debug" / f"manifest{suffix}")], cwd=ROOT)
     (PACKAGE / "plugin.json").write_bytes(manifest)
     version = json.loads(manifest)["version"]
+    icon_files = ("icons/electronics-model.svg", "icons/electronics-tools.svg")
+    (PACKAGE / "icons").mkdir(exist_ok=True)
+    for name in icon_files:
+        shutil.copy2(ROOT / name, PACKAGE / name)
     cases = PACKAGE / "tests"
     cases.mkdir(exist_ok=True)
     for path in sorted((ROOT / "tests" / "host").glob("*.json")):
         shutil.copy2(path, cases / path.name)
     archive = PACKAGE.parent / f"electronics-assets-{version}.zip"
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for name in ["plugin.json", "electronics-assets.wasm"]:
+        for name in ("plugin.json", "electronics-assets.wasm", *icon_files):
             entry = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
             entry.external_attr = 0o644 << 16
             entry.compress_type = zipfile.ZIP_DEFLATED

@@ -180,6 +180,77 @@ fn picker_filters_by_sku_and_by_entry_availability() {
 }
 
 #[test]
+fn ribbon_exposes_model_insertion_and_one_reference_menu() {
+    let manifest = manifest().expect("manifest");
+    let runtime = &manifest["runtime"];
+    let entries = runtime["entries"].as_array().expect("entries");
+    assert_eq!(entries.len(), 5);
+    let groups = runtime["ribbon_groups"].as_array().expect("groups");
+    assert_eq!(groups.len(), 1);
+    assert_eq!(groups[0]["label"], "Electronics tools");
+    assert_eq!(
+        groups[0]["entries"],
+        json!(["mounting", "port-access", "pins", "-", "dimensions"])
+    );
+    let grouped = groups[0]["entries"].as_array().expect("group members");
+    let standalone: Vec<_> = entries
+        .iter()
+        .filter(|entry| !grouped.contains(&entry["name"]))
+        .collect();
+    assert_eq!(standalone.len(), 1);
+    assert_eq!(standalone[0]["name"], "insert");
+    assert_eq!(
+        standalone[0]["slots"],
+        json!([{"kind":"ribbon","name":"Model","label":"Electronics"}])
+    );
+    assert!(entries.iter().all(|entry| entry["host_ui"] != false));
+}
+
+#[test]
+fn pickers_keep_placement_folded_and_product_options_before_it() {
+    let manifest = manifest().expect("manifest");
+    for entry in manifest["runtime"]["entries"].as_array().expect("entries") {
+        let schema = &entry["input_schema"];
+        let fields = schema["properties"].as_object().expect("properties");
+        let keys: Vec<_> = fields.keys().map(String::as_str).collect();
+        assert_eq!(&keys[..2], ["asset_id", "model_filter"]);
+        assert_eq!(schema["x-solidcraft-field-order"], "declared");
+        assert_eq!(schema["x-solidcraft-sections"], "collapsible");
+        assert_eq!(schema["required"], json!(["asset_id"]));
+        let rotation = &fields["rotation_deg"];
+        assert_eq!(rotation["default"], "0");
+        assert_eq!(rotation["x-solidcraft-section-open"], false);
+        if entry["name"] == "dimensions" {
+            assert_eq!(rotation["x-solidcraft-section"], "Orientation");
+            assert_eq!(keys.last(), Some(&"rotation_deg"));
+        } else {
+            assert_eq!(rotation["x-solidcraft-section"], "Placement");
+            assert_eq!(
+                &keys[keys.len() - 4..],
+                ["rotation_deg", "x_mm", "y_mm", "z_mm"]
+            );
+            for axis in ["x_mm", "y_mm", "z_mm"] {
+                assert_eq!(fields[axis]["default"], 0.0);
+            }
+        }
+        if entry["name"] == "insert" {
+            for field in [
+                "panel_thickness_mm",
+                "stack_gap_mm",
+                "fan_height_mm",
+                "transformer_height_mm",
+            ] {
+                assert_eq!(
+                    fields[field]["x-solidcraft-visible-when"]["field"],
+                    "asset_id"
+                );
+                assert!(keys[2..keys.len() - 4].contains(&field));
+            }
+        }
+    }
+}
+
+#[test]
 fn inputs_have_bounded_offsets_and_dimensions() {
     let mut p = params("m5stack-dial");
     p.panel_thickness_mm = Some(7.0);

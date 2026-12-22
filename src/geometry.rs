@@ -1,5 +1,5 @@
 use crate::catalog::{Asset, Catalog, Evidence, Hole, Part, Port, Role, Selection, Shape};
-use crate::{AccessMode, Error, Params, Result, Runner, invalid};
+use crate::{AccessMode, Error, Params, ReferenceTarget, Result, Rotation, Runner, invalid};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -54,7 +54,7 @@ pub(crate) fn model_plan(
     selected: &Selection<'_>,
     params: &Params,
 ) -> Result<ModelPlan> {
-    match selected {
+    let mut plan = match selected {
         Selection::Asset(asset) => {
             let mut group = group(asset, params.offset());
             let mut settings = json!({});
@@ -76,10 +76,10 @@ pub(crate) fn model_plan(
                 }
                 settings = json!({"panel_thickness_mm": thickness});
             }
-            Ok(ModelPlan {
+            ModelPlan {
                 groups: vec![group],
                 settings,
-            })
+            }
         }
         Selection::Assembly(assembly) => {
             let board = catalog.asset(&assembly.board_id)?;
@@ -150,7 +150,7 @@ pub(crate) fn model_plan(
                     });
                 }
             }
-            Ok(ModelPlan {
+            ModelPlan {
                 groups: vec![base, top, spacers],
                 settings: json!({
                     "stack_gap_mm": gap,
@@ -160,15 +160,39 @@ pub(crate) fn model_plan(
                     "hat_pcb_top_mm": board_top + gap + hat_thickness,
                     "height_basis": "Reference estimates and entered values; verify actual fasteners and component heights."
                 }),
-            })
+            }
+        }
+    };
+    let rotation = params.rotation_deg;
+    for group in &mut plan.groups {
+        for part in &mut group.parts {
+            [part.min_mm, part.max_mm] = rotation.bounds(part.min_mm, part.max_mm);
+            for relief in &mut part.reliefs {
+                let [min, max] = rotation.bounds(
+                    [relief.min_xy_mm[0], relief.min_xy_mm[1], 0.0],
+                    [relief.max_xy_mm[0], relief.max_xy_mm[1], 0.0],
+                );
+                relief.min_xy_mm = [min[0], min[1]];
+                relief.max_xy_mm = [max[0], max[1]];
+            }
+        }
+        for hole in &mut group.holes {
+            hole.center_mm = rotation.xy(hole.center_mm);
         }
     }
+    plan.settings["rotation_deg"] = json!(rotation);
+    Ok(plan)
 }
 
 struct ActiveComponent {
     previous: u64,
     previous_path: Value,
     component: u64,
+}
+
+enum ReferenceOutput {
+    Component(ActiveComponent),
+    Active(u64),
 }
 
 fn number(reply: &Value, key: &str) -> Result<u64> {
@@ -222,12 +246,45 @@ impl ActiveComponent {
     }
 }
 
+impl ReferenceOutput {
+    fn create(runner: &mut impl Runner, target: ReferenceTarget, name: &str) -> Result<Self> {
+        match target {
+            ReferenceTarget::Component => {
+                Ok(Self::Component(ActiveComponent::create(runner, name)?))
+            }
+            ReferenceTarget::Active => {
+                let reply = runner.run("component.list", json!({"compact":true}))?;
+                Ok(Self::Active(number(&reply, "active")?))
+            }
+        }
+    }
+
+    fn complete(
+        self,
+        runner: &mut impl Runner,
+        entry: &str,
+        first_reference: &str,
+        snapshot: &Value,
+    ) -> Result<u64> {
+        match self {
+            Self::Component(component) => component.restore(runner, snapshot),
+            Self::Active(component) => {
+                runner.save_snapshot(
+                    &format!("references/{entry}-{first_reference}.json"),
+                    &serde_json::to_vec_pretty(snapshot)?,
+                )?;
+                Ok(component)
+            }
+        }
+    }
+}
+
 fn sketch(
     runner: &mut impl Runner,
     name: &str,
     origin: [f64; 3],
-    x_dir: [i32; 3],
-    y_dir: [i32; 3],
+    x_dir: [f64; 3],
+    y_dir: [f64; 3],
 ) -> Result<String> {
     let reply = runner.run(
         "sketch.create",
@@ -240,7 +297,7 @@ fn sketch(
 }
 
 fn xy_sketch(runner: &mut impl Runner, name: &str, origin: [f64; 3]) -> Result<String> {
-    sketch(runner, name, origin, [1, 0, 0], [0, 1, 0])
+    sketch(runner, name, origin, [1.0, 0.0, 0.0], [0.0, 1.0, 0.0])
 }
 
 fn circle(
@@ -479,6 +536,7 @@ pub(crate) fn insert_model(
             runner,
             port,
             params.offset(),
+            params.rotation_deg,
             0.0,
             &format!("Port / {}", port.name),
         )?);
@@ -521,28 +579,56 @@ pub(crate) fn insert_mounting(
             selected.name()
         )));
     }
+    let margin = params.margin_mm.unwrap_or(0.0);
+    let rotated = holes
+        .iter()
+        .map(|hole| {
+            let mut hole = (**hole).clone();
+            hole.center_mm = params.rotation_deg.xy(hole.center_mm);
+            if params.hole_diameter_mm > 0.0 {
+                hole.diameter_mm = Some(params.hole_diameter_mm);
+            }
+            hole
+        })
+        .collect::<Vec<_>>();
+    let generated_holes = rotated.iter().map(|hole| {
+        json!({
+            "name":hole.name,
+            "center_mm":[hole.center_mm[0]+params.x_mm,hole.center_mm[1]+params.y_mm,hole.plane_mm+params.z_mm],
+            "diameter_mm":hole.diameter_mm.map(|diameter| diameter+2.0*margin)
+        })
+    }).collect::<Vec<_>>();
     let record = selected.record(catalog)?;
-    let component =
-        ActiveComponent::create(runner, &format!("{} mounting references", selected.name()))?;
+    let component = ReferenceOutput::create(
+        runner,
+        params.reference_target,
+        &format!("{} mounting references", selected.name()),
+    )?;
     let sketches = draw_mount_sketches(
         runner,
-        &holes,
+        &rotated.iter().collect::<Vec<_>>(),
         params.offset(),
         &asset.name,
-        params.margin_mm.unwrap_or(0.0),
+        margin,
         true,
     )?;
-    let id = component.restore(
+    let first = sketches
+        .first()
+        .ok_or_else(|| Error::Host("missing mounting sketch".into()))?;
+    let id = component.complete(
         runner,
+        "mounting",
+        first,
         &json!({
             "plugin_version":env!("CARGO_PKG_VERSION"),
-            "entry":"mounting","params":params,"record":record,"sketches":sketches
+            "entry":"mounting","params":params,"record":record,"sketches":sketches,"generated_holes":generated_holes
         }),
     )?;
     Ok(json!({
         "asset_id":params.asset_id,"component":id,"representation":"mounting",
-        "sketches":sketches,"hole_count":holes.len(),"holes":holes,"margin_mm":params.margin_mm.unwrap_or(0.0),
-        "warning":"Thread sizes are nominal circles, unknown diameters are center points, and land circles are construction geometry."
+        "sketches":sketches,"hole_count":holes.len(),"holes":holes,"margin_mm":margin,
+        "generated_holes":generated_holes,"rotation_deg":params.rotation_deg,"reference_target":params.reference_target,
+        "warning":"The catalog retains nominal thread and bore sizes. Generated circles use the selected diameter and margin. Unknown diameters remain points unless overridden."
     }))
 }
 
@@ -560,7 +646,11 @@ pub(crate) fn insert_pins(
         )));
     }
     let record = selected.record(catalog)?;
-    let component = ActiveComponent::create(runner, &format!("{} pin positions", selected.name()))?;
+    let component = ReferenceOutput::create(
+        runner,
+        params.reference_target,
+        &format!("{} pin positions", selected.name()),
+    )?;
     let mut planes: Vec<f64> = asset.pins.iter().map(|row| row.plane_mm).collect();
     planes.sort_by(f64::total_cmp);
     planes.dedup();
@@ -575,7 +665,7 @@ pub(crate) fn insert_pins(
         let mut fixed = Vec::new();
         for row in asset.pins.iter().filter(|row| row.plane_mm == plane) {
             for index in 0..row.count {
-                let center = row.point(index);
+                let center = params.rotation_deg.xy(row.point(index));
                 if let Some(diameter) = row.diameter_mm {
                     fixed.extend(circle(runner, &sk, center, diameter, false)?);
                 } else {
@@ -588,8 +678,13 @@ pub(crate) fn insert_pins(
         finish(runner)?;
         sketches.push(sk);
     }
-    let id = component.restore(
+    let first = sketches
+        .first()
+        .ok_or_else(|| Error::Host("missing pin sketch".into()))?;
+    let id = component.complete(
         runner,
+        "pins",
+        first,
         &json!({
             "plugin_version":env!("CARGO_PKG_VERSION"),
             "entry":"pins","params":params,"record":record,"sketches":sketches
@@ -597,7 +692,7 @@ pub(crate) fn insert_pins(
     )?;
     Ok(
         json!({"asset_id":params.asset_id,"component":id,"representation":"pins",
-        "pin_count":count,"sketches":sketches,"rows":asset.pins}),
+        "pin_count":count,"sketches":sketches,"rows":asset.pins,"rotation_deg":params.rotation_deg,"reference_target":params.reference_target}),
     )
 }
 
@@ -626,17 +721,24 @@ fn draw_port_sketch(
     runner: &mut impl Runner,
     port: &Port,
     offset: [f64; 3],
+    rotation: Rotation,
     margin: f64,
     name: &str,
 ) -> Result<String> {
     let [u, v] = port.axis.transverse();
-    let mut origin = offset;
-    origin[port.axis.index()] += port.plane_mm;
-    let mut x_dir = [0; 3];
-    let mut y_dir = [0; 3];
-    x_dir[u] = 1;
-    y_dir[v] = 1;
-    let sk = sketch(runner, name, origin, x_dir, y_dir)?;
+    let mut origin = [0.0; 3];
+    origin[port.axis.index()] = port.plane_mm;
+    let mut x_dir = [0.0; 3];
+    let mut y_dir = [0.0; 3];
+    x_dir[u] = 1.0;
+    y_dir[v] = 1.0;
+    let sk = sketch(
+        runner,
+        name,
+        plus(offset, rotation.xyz(origin)),
+        rotation.xyz(x_dir),
+        rotation.xyz(y_dir),
+    )?;
     runner.run(
         "sketch.rectangle.two_point",
         json!({
@@ -667,35 +769,49 @@ pub(crate) fn insert_ports(
         ));
     }
     let record = selected.record(catalog)?;
-    let component = ActiveComponent::create(runner, &format!("{} port access", selected.name()))?;
+    let component = ReferenceOutput::create(
+        runner,
+        params.reference_target,
+        &format!("{} port access", selected.name()),
+    )?;
     let mut bodies = Vec::new();
     let mut sketches = Vec::new();
     let mut bounds = Vec::new();
+    let mut first_reference = None;
     for port in &ports {
         let [min, max] = clearance_bounds(port, params.margin_mm.unwrap_or(1.0), params.travel_mm);
+        let [min, max] = params.rotation_deg.bounds(min, max);
         let name = format!("Access / {}", port.name);
         match params.access_mode {
             AccessMode::Volume => {
                 let size: [f64; 3] = std::array::from_fn(|i| max[i] - min[i]);
-                bodies.push(body_name(&runner.run("solid.box",json!({
+                let reply = runner.run("solid.box",json!({
                     "length":size[0],"width":size[1],"height":size[2],
                     "corner":plus(min,params.offset()),"operation":"new","body_name":name,"name":name
-                }))?)?);
+                }))?;
+                first_reference.get_or_insert(number(&reply, "feature")?.to_string());
+                bodies.push(body_name(&reply)?);
                 bounds.push([plus(min, params.offset()), plus(max, params.offset())]);
             }
             AccessMode::Sketch => {
-                sketches.push(draw_port_sketch(
+                let sk = draw_port_sketch(
                     runner,
                     port,
                     params.offset(),
+                    params.rotation_deg,
                     params.margin_mm.unwrap_or(1.0),
                     &name,
-                )?);
+                )?;
+                first_reference.get_or_insert_with(|| sk.clone());
+                sketches.push(sk);
             }
         }
     }
-    let id = component.restore(
+    let first = first_reference.ok_or_else(|| Error::Host("missing port reference".into()))?;
+    let id = component.complete(
         runner,
+        "port-access",
+        &first,
         &json!({
             "plugin_version":env!("CARGO_PKG_VERSION"),
             "entry":"port-access","params":params,"record":record,
@@ -705,6 +821,7 @@ pub(crate) fn insert_ports(
     Ok(json!({
         "asset_id":params.asset_id,"component":id,"representation":"port-access",
         "body_names":bodies,"sketches":sketches,"ports":ports,"bounds_mm":bounds,
+        "rotation_deg":params.rotation_deg,"reference_target":params.reference_target,
         "warning":"Access geometry is a rectangular opening or straight travel corridor with user-selected margin. Real plug housings, locking tabs and cable bend radii require individual verification."
     }))
 }

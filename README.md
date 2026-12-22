@@ -2,7 +2,7 @@
 
 An offline, data-driven plugin for designing enclosures, brackets and panels around development boards and electronic modules.
 
-**Download** [electronics-assets-0.1.0.zip](https://github.com/takuto-NA/solidcraft-electronics-assets/releases/download/v0.1.0/electronics-assets-0.1.0.zip) · [Catalog and source evidence](docs/catalog.md) · [日本語](#日本語)
+**Download** [electronics-assets-0.2.0.zip](https://github.com/takuto-NA/solidcraft-electronics-assets/releases/download/v0.2.0/electronics-assets-0.2.0.zip) · [Catalog and source evidence](docs/catalog.md) · [日本語](#日本語)
 
 ## What you can insert
 
@@ -10,6 +10,7 @@ An offline, data-driven plugin for designing enclosures, brackets and panels aro
 - Mounting or panel-cutout sketches, including nominal thread locations and clearance-land construction circles when documented.
 - Connector opening sketches or separate straight access volumes. Enter the plug/cable travel and extra side clearance you need.
 - Header pin-position sketches with drill circles when a diameter is published.
+- Quarter-turn orientation around the catalog datum for the model and all reference tools. Mounting circles can use a selected screw diameter, and reference geometry can be created directly in the active component.
 - Raspberry Pi 4 with the official PoE HAT or PoE+ HAT. Adjust the gap between boards, fan/screw height and transformer height. Four standoffs align to the base board mounting pattern.
 
 Every inserted component retains its source record and settings in the design. Geometry uses ordinary SolidCraft features, so it stays editable after the plugin is removed.
@@ -47,6 +48,14 @@ Requires SolidCraft 0.68.0 or later.
 
 Most devices use the lower-left PCB or housing corner at underside Z=0. The M5Dial uses the center of the nominal Ø45 opening at the front face of the panel (Z=0). Its head projects upward and its barrel and rear connectors downwards. The catalog records the exact axis orientation for each model.
 
+### Making an enclosure from the references
+
+Choose the same product, Rotation about Z and X/Y datum for the model and its references. For a mounting sketch, set Offset Z so the catalog mounting plane lands on the enclosure face you want to cut. Set **Create in → Active component** to create the sketch inside your case component. You can then extrude its circles as a cut.
+
+The default diameter is the catalog's bore or nominal thread. Use **Hole diameter override** to specify a different screw clearance or pilot hole. For example, a Unit Angle has two Ø5 mounting bores. A panel using M4 bolts can use Ø4.4 circles at the same centers. The command result includes the generated centers and diameters.
+
+An active-component **Electronics port access** volume can be used as a SolidCraft Combine cut tool. First inspect its interference with the case, then combine it with the case body using Cut. Keeping the tool enables a second clearance check before hiding it.
+
 A nominal thread mark only locates the intended screw. Unknown hole depths remain unspecified, and the shell remains a solid reference. Most connector shells are rectangular occupancy envelopes. The port access tool positions a separate reference for the opening or mating space. Confirm actual connector depth, part variation, fit and cable/fan clearance for tight cases.
 
 ## Build
@@ -69,7 +78,7 @@ python tools/build.py --check --cli solidcraft-cli
 
 The installable ZIP and its SHA-256 checksum are in `dist/`. Host cases run in scratch designs. See [contributing](CONTRIBUTING.md) for adding dimensions and checking geometry.
 
-Version 0.1.0 passed all 7 Rust unit tests and 34 SolidCraft 0.68.0 host cases. Exact solid inspection confirmed the modeled Pi 4/Pi 5 and Unit Angle mounting bores, the stack heights, and zero internal intersections for both default Pi 4 HAT stacks. These checks concern the generated reference geometry.
+Version 0.2.0 passed all 8 Rust unit tests and 40 SolidCraft 0.68.0 host cases. Tests include rotated models and Pi 4 stacks, a rotated Unit Angle M4 mounting pattern in the active component, and rotated connector access. Exact solid inspection confirmed the modeled Pi 4/Pi 5 and Unit Angle mounting bores, the stack heights, and zero internal intersections for both default Pi 4 HAT stacks. These checks concern the generated reference geometry.
 
 ## 日本語
 
@@ -82,6 +91,8 @@ Version 0.1.0 passed all 7 Rust unit tests and 34 SolidCraft 0.68.0 host cases. 
 - ESP32開発基板など
 
 リリースZIPをSolidCraftのプラグイン設定からインストールします。Modelタブの **Electronics** を開くと機種を検索できます。取付穴のスケッチと端子アクセス用のスケッチ・余裕領域はPluginsメニューから挿入できます。
+
+v0.2.0では0°・90°・180°・−90°の向きを指定できます。取付穴径の上書きと、ケースを編集中のコンポーネントへのスケッチ・端子アクセス形状の直接作成にも対応しました。同じ製品・向き・基準位置を指定すれば、ケース側の加工にそのまま使えます。
 
 メーカー図面の明記寸法、図面・写真からの概算、設計上の仮定をデータに区別して保存しています。PoE HATのスペーサーやファンの高さは現物に合わせて調整できます。
 

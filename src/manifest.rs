@@ -100,6 +100,19 @@ fn picker_entry(rows: &[Row], entry: &str, title: &str, description: &str) -> Va
         "type":"string","title":"Product","oneOf":options,
         "x-solidcraft-help":"https://github.com/takuto-NA/solidcraft-electronics-assets/blob/main/docs/catalog.md"
     }));
+    properties.insert(
+        "rotation_deg".into(),
+        json!({
+            "type":"string","title":"Rotation about Z","default":"0",
+            "description":"Rotate around the catalog datum, viewed from above.",
+            "oneOf":[
+                {"const":"0","title":"0° (catalog orientation)"},
+                {"const":"90","title":"+90°"},
+                {"const":"180","title":"180°"},
+                {"const":"-90","title":"−90°"}
+            ]
+        }),
+    );
     if entry == "insert" {
         let panels = rows
             .iter()
@@ -150,15 +163,35 @@ fn picker_entry(rows: &[Row], entry: &str, title: &str, description: &str) -> Va
     }
     if entry == "mounting" {
         properties.insert(
+            "hole_diameter_mm".into(),
+            length(
+                "Hole diameter override",
+                0.0,
+                100.0,
+                Some(0.0),
+                "Zero uses the catalog diameter. Enter a screw clearance or pilot diameter to size every generated circle.",
+            ),
+        );
+        properties.insert(
             "margin_mm".into(),
             length(
                 "Extra radius",
                 0.0,
                 20.0,
                 Some(0.0),
-                "Adds this amount to the nominal circle radius. Zero preserves catalog hole sizes.",
+                "Adds this amount to each selected circle radius.",
             ),
         );
+    }
+    if matches!(entry, "mounting" | "port-access" | "pins") {
+        properties.insert("reference_target".into(), json!({
+            "type":"string","title":"Create in","default":"component",
+            "description":"Create in the active component to use the reference geometry directly for enclosure cuts.",
+            "oneOf":[
+                {"const":"component","title":"Separate reference component"},
+                {"const":"active","title":"Active component"}
+            ]
+        }));
     }
     if entry == "port-access" {
         properties.insert(

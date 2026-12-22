@@ -63,6 +63,53 @@ pub enum AccessMode {
     Sketch,
 }
 
+/// Planar orientation around the catalog datum.
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize)]
+pub enum Rotation {
+    #[default]
+    #[serde(rename = "0")]
+    Zero,
+    #[serde(rename = "90")]
+    Quarter,
+    #[serde(rename = "180")]
+    Half,
+    #[serde(rename = "-90")]
+    NegativeQuarter,
+}
+
+impl Rotation {
+    pub(crate) fn xy(self, [x, y]: [f64; 2]) -> [f64; 2] {
+        match self {
+            Self::Zero => [x, y],
+            Self::Quarter => [-y, x],
+            Self::Half => [-x, -y],
+            Self::NegativeQuarter => [y, -x],
+        }
+    }
+
+    pub(crate) fn xyz(self, [x, y, z]: [f64; 3]) -> [f64; 3] {
+        let [x, y] = self.xy([x, y]);
+        [x, y, z]
+    }
+
+    pub(crate) fn bounds(self, min: [f64; 3], max: [f64; 3]) -> [[f64; 3]; 2] {
+        let a = self.xyz(min);
+        let b = self.xyz(max);
+        [
+            std::array::from_fn(|i| a[i].min(b[i])),
+            std::array::from_fn(|i| a[i].max(b[i])),
+        ]
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ReferenceTarget {
+    #[default]
+    Component,
+    Active,
+}
+
 fn default_port() -> String {
     "all".into()
 }
@@ -83,6 +130,8 @@ pub struct Params {
     #[serde(default)]
     pub z_mm: f64,
     #[serde(default)]
+    pub rotation_deg: Rotation,
+    #[serde(default)]
     pub panel_thickness_mm: Option<f64>,
     #[serde(default)]
     pub stack_gap_mm: Option<f64>,
@@ -98,6 +147,10 @@ pub struct Params {
     pub travel_mm: f64,
     #[serde(default)]
     pub margin_mm: Option<f64>,
+    #[serde(default)]
+    pub hole_diameter_mm: f64,
+    #[serde(default)]
+    pub reference_target: ReferenceTarget,
 }
 
 impl Params {
@@ -126,6 +179,7 @@ impl Params {
             ),
             ("travel_mm", Some(self.travel_mm), 0.1, 100.0),
             ("margin_mm", self.margin_mm, 0.0, 20.0),
+            ("hole_diameter_mm", Some(self.hole_diameter_mm), 0.0, 100.0),
         ] {
             if value.is_some_and(|value| !value.is_finite() || !(min..=max).contains(&value)) {
                 return Err(invalid(field, format!("expected {min} to {max} mm")));

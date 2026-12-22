@@ -1,0 +1,19 @@
+{
+  "entry": "pins",
+  "params": {
+    "asset_id": "raspberry-pi-pico-rev3",
+    "rotation_deg": "90",
+    "reference_target": "active"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "component": 0,
+        "pin_count": 40
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

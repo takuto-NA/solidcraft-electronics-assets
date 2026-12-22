@@ -67,6 +67,36 @@ fn u005_mounting_bores_and_knob_height_match_drawing() {
 }
 
 #[test]
+fn quarter_turn_keeps_the_model_and_access_at_the_same_datum() {
+    let catalog = Catalog::embedded().expect("catalog");
+    let asset = catalog.asset("m5stack-unit-angle-u005").expect("angle");
+    let mut p = params(&asset.id);
+    p.rotation_deg = Rotation::NegativeQuarter;
+    p.x_mm = 13.5;
+    p.y_mm = 12.0;
+    p.z_mm = 21.8;
+    let plan = model_plan(&catalog, &catalog.select(&asset.id).expect("angle"), &p).expect("plan");
+    let [min, max] = plan.bounds().expect("bounds");
+    for (actual, expected) in min
+        .into_iter()
+        .chain(max)
+        .zip([13.5, -12.0, 21.8, 45.5, 12.0, 44.1])
+    {
+        approximately(actual, expected);
+    }
+    let [min, max] = clearance_bounds(&asset.ports[0], 0.8, 12.0);
+    let [min, max] = p.rotation_deg.bounds(min, max);
+    for (actual, expected) in min
+        .into_iter()
+        .chain(max)
+        .zip([-12.0, -17.9, 1.8, 0.0, -6.1, 8.8])
+    {
+        // The connector travels toward −X from the rotated datum.
+        approximately(actual, expected);
+    }
+}
+
+#[test]
 fn pi4_mount_locations_and_stack_clearance() {
     let catalog = Catalog::embedded().expect("catalog");
     let pi = catalog.asset("raspberry-pi-4b").expect("pi");

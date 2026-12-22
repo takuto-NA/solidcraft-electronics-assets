@@ -1,0 +1,34 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-unit-angle-u005",
+    "rotation_deg": "-90",
+    "x_mm": 13.5,
+    "y_mm": 12,
+    "z_mm": 21.8
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-unit-angle-u005",
+        "body_count": 3,
+        "port_count": 1,
+        "bounds_mm": [
+          [
+            13.5,
+            -12,
+            21.8
+          ],
+          [
+            45.5,
+            12,
+            44.1
+          ]
+        ]
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "raspberry-pi-4b-poe",
+    "rotation_deg": "90",
+    "x_mm": 1,
+    "y_mm": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "body_count": 36,
+        "bounds_mm": [
+          [
+            -55.5,
+            2,
+            -1.8
+          ],
+          [
+            3.5,
+            90,
+            19.7
+          ]
+        ]
+      }
+    },
+    "model": {
+      "body_count": 36
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "entry": "port-access",
+  "params": {
+    "asset_id": "m5stack-unit-angle-u005",
+    "rotation_deg": "-90",
+    "x_mm": 13.5,
+    "y_mm": 12,
+    "z_mm": 21.8,
+    "reference_target": "active",
+    "port": "Grove 4-pin access",
+    "travel_mm": 12,
+    "margin_mm": 0.8
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "component": 0,
+        "bounds_mm": [
+          [
+            [
+              1.5,
+              -5.9,
+              23.6
+            ],
+            [
+              13.5,
+              5.9,
+              30.6
+            ]
+          ]
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

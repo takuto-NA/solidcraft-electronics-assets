@@ -1,4 +1,4 @@
-Third-party license notices for Electronics Assets 0.1.0
+Third-party license notices for Electronics Assets 0.2.0
 The following notices cover the locked dependency graph, including build tooling.
 Where a crate offers MIT as an alternative license, this distribution uses that option.
 

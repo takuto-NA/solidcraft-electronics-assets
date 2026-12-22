@@ -1,0 +1,43 @@
+{
+  "entry": "mounting",
+  "params": {
+    "asset_id": "m5stack-unit-angle-u005",
+    "rotation_deg": "-90",
+    "x_mm": 13.5,
+    "y_mm": 12,
+    "z_mm": 34,
+    "reference_target": "active",
+    "hole_diameter_mm": 4.4
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "component": 0,
+        "hole_count": 2,
+        "generated_holes": [
+          {
+            "name": "LEGO fixing left",
+            "center_mm": [
+              25.5,
+              8,
+              34
+            ],
+            "diameter_mm": 4.4
+          },
+          {
+            "name": "LEGO fixing right",
+            "center_mm": [
+              25.5,
+              -8,
+              34
+            ],
+            "diameter_mm": 4.4
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

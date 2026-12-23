@@ -145,6 +145,7 @@ pub(crate) fn model_plan(
                         z: Evidence::assumption("Gap is a user-selected or default value; head heights are 1.5 mm planning envelopes."),
                         radius_mm: None,
                         inner_diameter_mm: None,
+                        outline_xy_mm: vec![],
                         role: Role::Ordinary,
                         reliefs: vec![],
                     });
@@ -167,6 +168,9 @@ pub(crate) fn model_plan(
     for group in &mut plan.groups {
         for part in &mut group.parts {
             [part.min_mm, part.max_mm] = rotation.bounds(part.min_mm, part.max_mm);
+            for point in &mut part.outline_xy_mm {
+                *point = rotation.xy(*point);
+            }
             for relief in &mut part.reliefs {
                 let [min, max] = rotation.bounds(
                     [relief.min_xy_mm[0], relief.min_xy_mm[1], 0.0],
@@ -391,6 +395,12 @@ fn draw_part(
                     runner.run("sketch.rectangle.rounded", json!({
                         "p0":p0,"p1":p1,"radius":radius,"sketch":sk,"connect":false
                     }))?;
+                }
+                Shape::Polygon => {
+                    let reply = runner.run("sketch.line", json!({
+                        "points":part.outline_xy_mm,"closed":true,"infer":false,"sketch":sk,"connect":false
+                    }))?;
+                    fixed.extend(strings(&reply["created"]["points"])?);
                 }
                 Shape::Cylinder | Shape::Ring => {
                     let center = [p0[0]+x/2.0,p0[1]+y/2.0];

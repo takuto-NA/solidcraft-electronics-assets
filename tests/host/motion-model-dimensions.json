@@ -1,0 +1,21 @@
+{
+  "entry": "dimensions",
+  "params": {
+    "asset_id": "m5stack-atomic-motion-base-a090"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-atomic-motion-base-a090",
+        "reference_size_mm": [
+          24,
+          75.4,
+          25.6
+        ]
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

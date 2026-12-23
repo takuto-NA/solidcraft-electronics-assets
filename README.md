@@ -2,7 +2,7 @@
 
 An offline, data-driven plugin for designing enclosures, brackets and panels around development boards and electronic modules.
 
-**Download** [electronics-assets-0.3.0.zip](https://github.com/takuto-NA/solidcraft-electronics-assets/releases/download/v0.3.0/electronics-assets-0.3.0.zip) · [Catalog and source evidence](docs/catalog.md) · [日本語](#日本語)
+**Download** [electronics-assets-0.4.0.zip](https://github.com/takuto-NA/solidcraft-electronics-assets/releases/download/v0.4.0/electronics-assets-0.4.0.zip) · [Catalog and source evidence](docs/catalog.md) · [日本語](#日本語)
 
 ## What you can insert
 
@@ -21,7 +21,7 @@ Every inserted component retains its source record and settings in the design. G
 |---|---|
 | Raspberry Pi | 4 Model B, 5, Pico Rev3, PoE HAT, PoE+ HAT, Pi 4 + both HAT variants |
 | Espressif | ESP32-DevKitC V4 (WROOM), ESP32-S3-DevKitC-1 v1.1 (WROOM-1), ESP32-WROOM-32E |
-| M5Stack | Dial K130, Dial v1.1, ATOM Lite, ATOM Matrix, AtomS3, AtomS3-Lite, Core2 v1.1, Basic v2.6, StickC Plus2, Unit Angle U005 |
+| M5Stack | Dial K130, Dial v1.1, ATOM Lite, ATOM Matrix, AtomS3, AtomS3-Lite, Core2 v1.1, Basic v2.6, StickC Plus2, Unit Angle U005, Unit HEX A045, Atomic Motion Base A090 |
 
 For the exact revision, dimensions and omissions of each reference, see [the catalog](docs/catalog.md).
 
@@ -36,6 +36,10 @@ These previews were rendered from the generated SolidCraft bodies and sketches.
 | ![Dial rear face with access sketches](docs/images/dial.png) | ![ATOM Lite with rear fastener and expansion references](docs/images/atom-lite.png) |
 | **Unit Angle U005** | **Pi 4 mounting holes** |
 | ![Angle unit with through holes and knob](docs/images/unit-angle.png) | ![Pi 4 top view](docs/images/pi4.png) |
+| **Unit HEX A045** | **Atomic Motion Base A090** |
+| ![Hexagonal LED board](docs/images/hex-a045.png) | ![Motion base with mounting bores and battery envelope](docs/images/atomic-motion-a090.png) |
+
+[Unit HEX rear view](docs/images/hex-a045-rear.png)
 
 ## Install and use
 
@@ -46,7 +50,7 @@ Requires SolidCraft 0.68.0 or later.
 3. Open the **Electronics tools** dropdown for **Sketch mounting holes**, **Create port access**, **Sketch pin positions** and **View dimensions**. The port access tool offers either a rectangle in the connector-face plane or a volume swept outward by the travel you enter.
 4. Build or move your enclosure relative to the named component and use SolidCraft's interference inspection. Hide or remove the separate access component when finished.
 
-Most devices use the lower-left PCB or housing corner at underside Z=0. The M5Dial uses the center of the nominal Ø45 opening at the front face of the panel (Z=0). Its head projects upward and its barrel and rear connectors downwards. The catalog records the exact axis orientation for each model.
+Most devices use the lower-left PCB or housing corner at underside Z=0. The M5Dial uses the center of the nominal Ø45 opening at the front face of the panel (Z=0). Its head projects upward and its barrel and rear connectors downwards. Unit HEX uses the PCB center and its rear face at Z=0. Atomic Motion Base uses the lower-left housing corner viewed from the battery side, switch toward −Y. The catalog records the axis orientation for each model.
 
 ### Making an enclosure from the references
 
@@ -78,7 +82,7 @@ python tools/build.py --check --cli solidcraft-cli
 
 The installable ZIP and its SHA-256 checksum are in `dist/`. Host cases run in scratch designs. See [contributing](CONTRIBUTING.md) for adding dimensions and checking geometry.
 
-Version 0.3.0 passed all 10 Rust unit tests and 40 SolidCraft 0.68.0 host cases. Desktop interaction checks confirmed the two ribbon buttons, four dropdown actions, folded placement fields, and product-specific fields for Dial, PoE+ and Unit Angle. Geometry tests cover rotated models and Pi stacks, a rotated Unit Angle M4 mounting pattern in the active component, and rotated connector access. Exact solid inspection confirmed the modeled Pi 4/Pi 5 and Unit Angle mounting bores, the stack heights, and zero internal intersections for both default Pi 4 HAT stacks.
+Version 0.4.0 passed all 13 Rust unit tests and 50 SolidCraft 0.68.0 host cases. Geometry tests cover rotated models and Pi stacks, mounting and pin sketches, and connector access. Exact solid inspection confirmed the six-sided HEX PCB, the two Ø4.85 Motion Base mounting bores, the model extents and zero internal intersections in both new references. Desktop interaction checks for version 0.3.0 confirmed the two ribbon buttons, four dropdown actions, folded placement fields and product-specific fields for Dial, PoE+ and Unit Angle.
 
 ## 日本語
 
@@ -87,6 +91,8 @@ Version 0.3.0 passed all 10 Rust unit tests and 40 SolidCraft 0.68.0 host cases.
 - M5Dial / Dial v1.1（推奨パネル穴 Ø45 ±0.2 mm、取付板厚 0–6 mm、前後の突出と端子位置）
 - M5Stack ATOM Lite / Matrix ほか（外形、背面固定位置、USB-C / Groveの開口位置）
 - M5Stack 回転角ユニット U005（24 × 32 mm、取付穴 Ø5 × 2、つまみ含む高さは図面で22.3 mm）
+- M5Stack Unit HEX A045（36 × 31.2 mmの六角基板、LED 37個、裏面3端子。スイッチサイエンスSKU 6058）
+- M5Stack Atomic Motion Base A090（取付穴 Ø4.85 × 2、モーター・サーボ・Grove端子、スイッチと電池の占有空間。SKU 9511）
 - Raspberry Pi 4 / 5 および Pi 4 + 公式PoE HAT / PoE+ HAT（組立高さの調整、基板固定穴、コネクタ周囲の干渉確認）
 - ESP32開発基板など
 

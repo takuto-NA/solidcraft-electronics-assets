@@ -27,6 +27,8 @@ Use the models to check enclosure walls, standoff placement and the space above 
 | [M5Stack ATOM Lite (C008)](#m5stack-atom-lite-c008) | 24 x 24 x 9.5 mm |
 | [M5Stack ATOM Matrix (C008-B)](#m5stack-atom-matrix-c008-b) | 24 x 24 x 13.8 mm |
 | [M5Stack Unit Angle (U005)](#m5stack-unit-angle-u005) | 24 x 32 x 22.3 mm drawing |
+| [M5Stack Unit HEX (A045)](#m5stack-unit-hex-a045) | 36 x 31.2 x 6.95 mm drawing |
+| [M5Stack Atomic Motion Base (A090)](#m5stack-atomic-motion-base-a090) | 24 x 75.4 mm; ~25.6 high with cell |
 | [Raspberry Pi 4 Model B](#raspberry-pi-4-model-b) | 85 x 56 mm PCB |
 | [Raspberry Pi PoE HAT](#raspberry-pi-poe-hat) | 65 x 56.5 mm PCB |
 | [Raspberry Pi PoE+ HAT](#raspberry-pi-poe-hat-1) | 65 x 56.5 mm PCB |
@@ -510,3 +512,69 @@ Components other than the USB, processor and button are omitted. USB height is a
 Sources
 
 - Mechanical specification §2, Fig.3 (board Rev3). [Source](https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf#page=7)
+
+### M5Stack Unit HEX (A045)
+
+The manufacturer drawing gives a **36 × 31.2 mm** hexagonal PCB, 1 mm PCB thickness and 6.95 mm complete height. The 37 LED packages follow a staggered grid with 5 mm horizontal and 4.33 mm vertical pitch. The manufacturer's current specification rounds total height to 7 mm. The retailer and earlier manufacturer text give different rounded dimensions, so verify the board revision if the case fit is tight.
+
+The datum is the center of the PCB rear surface (Z=0). The six-sided outline has tips at X=±18 and flats at Y=±15.6. The LED face is +Z and the dedicated power input faces −Y. IN is +X and OUT is −X when viewed from the LED side.
+
+| Feature | Nominal reference |
+|---|---|
+| PCB thickness | 1.0 |
+| LED pitch | 5.0 × 4.33 staggered |
+| Front LED projection | ~0.65 above PCB, drawing estimate |
+| Rear connectors | ~5.3 below PCB, derived from drawing |
+| Perimeter castellations | Bore and fastening dimensions unspecified |
+
+| Port | Outward axis | Face plane | Transverse min → max | Evidence |
+|---|---|---:|---|---|
+| Grove IN (+X) | +X | 13.9 | (−6, −5.3) → (6, 0) | Drawing estimate |
+| Grove OUT (−X) | −X | −13.9 | (−6, −5.3) → (6, 0) | Drawing estimate |
+| Power input Grove | −Y | −15.2 | (−6, −5.3) → (6, 0) | Drawing estimate |
+
+The model includes a six-sided solid PCB, all 37 LED package envelopes, three connector envelopes, and estimated bands for rear passives and solder tails. Use the board outline for an edge-supporting enclosure. The rear image shows castellations and the power connector close to the board edge. Check their actual dimensions when designing an edge clamp or close-fitting opening.
+
+Sources
+
+- Official A045 orthographic Model Size with LED pitches and connector offsets. [Drawing](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/764/A045_Model_Size_sch_01.png)
+- Unit HEX A045 product specification and size drawing, pp. 2–3. [Manual](https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/unit/hex.pdf#page=3)
+- Rear photo marked V1.1, including IN, OUT and power connectors. [Photo](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/764/A045-PCB_main-pictures_01.jpg)
+- SKU 6058, M5STACK-A045. [Switch Science](https://www.switch-science.com/products/6058)
+
+### M5Stack Atomic Motion Base (A090)
+
+Original A090 base for the Atom series. The mechanical drawing gives a 24 × 72 mm housing with R3 plan corners, 75.4 mm including the switch, 10.4 mm ATOM seating height, 15 mm to the pin tips and 20.7 mm to the empty battery-holder top. The specification table gives 74 × 24 × 20.7 mm. The side photos with the supplied 16340 cell show a peak of approximately **25.6 mm**, estimated by scaling the visible height against the 72 mm housing length (about 199/559 × 72). The installed-cell body is a conservative rectangular clearance envelope, including the curved corners.
+
+The origin is the lower-left housing corner in the view from the battery side. The flat back is Z=0 and the switch faces −Y. Port C and M1 face −X. Port B and M2 face +X. The 24 × 24 mm ATOM seating area starts at X=Y=0 and its rear seating plane is Z=10.4. Place a compatible ATOM on that seat and align the socket pattern and port orientation to the actual unit. The male contacts occupy the mating interface, whose socket cavities are simplified.
+
+| Mounting feature | Center XY | Diameter | Z plane | Evidence |
+|---|---|---:|---:|---|
+| Through fixing left | (4, 20) | 4.85 | 0 | Published |
+| Through fixing right | (20, 20) | 4.85 | 0 | Published |
+| ATOM fixing screw axis | (12, 12) | Unspecified | 10.4 | Drawing estimate |
+
+The Atom Motion K053 kit includes an M2 × 8 machine screw for fixing the ATOM. The male header reference has one four-contact row and one five-contact row at X≈4.38 and 19.62. Both start near Y=4.4 with 2.54 mm pitch and rise from Z=10.4 to the dimensioned tip height of 15 mm. Header locations and contact widths are drawing estimates.
+
+| Port | Outward axis | Face plane | Transverse min → max |
+|---|---|---:|---|
+| M1 DC motor | −X | 0 | (59, 2) → (64.5, 5.4) |
+| S1 servo | −X | 0 | (48.7, 2) → (57, 5.4) |
+| S2 servo | −X | 0 | (38.7, 2) → (46.9, 5.4) |
+| Port C (blue Grove) | −X | 0 | (25.2, 0) → (35.9, 5.5) |
+| M2 DC motor | +X | 24 | (59, 2) → (64.5, 5.4) |
+| S3 servo | +X | 24 | (48.7, 2) → (57, 5.4) |
+| S4 servo | +X | 24 | (38.7, 2) → (46.9, 5.4) |
+| Port B (black Grove) | +X | 24 | (25.2, 0) → (35.9, 5.5) |
+| Power switch actuation | −Y | −3.4 | (8.4, 2.6) → (15.6, 7.7) |
+| Battery lift clearance | +Z | 25.6 | (2.7, 24.6) → (21.3, 67.8) |
+
+The side port rectangles and switch travel are drawing estimates, with labels confirmed by photographs. Battery lift is a planning volume for service space. Housing socket cavities, magnets and internal screws are simplified. The cell envelope and the holder occupy separate bodies so the empty-holder configuration can be evaluated.
+
+Sources
+
+- Original A090 orthographic Model Size. [Drawing](https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg)
+- Original A090 specifications and Atom-Bus pin map. [Manufacturer](https://docs.m5stack.com/en/atom/Atomic_Motion_Base)
+- Atom Motion K053 kit screw specification, p. 2. [Kit manual](https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/atom/atom_motion.pdf#page=2)
+- Installed-cell side photos with connector labels. [Port C side](https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-7bbb5a49-e7f3-4b02-bb58-3c8fff5a2000.webp), [Port B side](https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-356c9358-e01b-4974-929e-31d3df17ab03.webp)
+- SKU 9511, M5STACK-A090. [Switch Science](https://www.switch-science.com/products/9511)

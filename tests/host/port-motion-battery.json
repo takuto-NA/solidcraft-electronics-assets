@@ -1,0 +1,32 @@
+{
+  "entry": "port-access",
+  "params": {
+    "asset_id": "m5stack-atomic-motion-base-a090",
+    "port": "Battery lift clearance",
+    "travel_mm": 12,
+    "margin_mm": 0.5
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "bounds_mm": [
+          [
+            [
+              2.2,
+              24.1,
+              25.6
+            ],
+            [
+              21.8,
+              68.3,
+              37.6
+            ]
+          ]
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

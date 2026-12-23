@@ -13,6 +13,7 @@ pub enum Shape {
     RoundedRectangle,
     Cylinder,
     Ring,
+    Polygon,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
@@ -140,6 +141,8 @@ pub struct Part {
     pub radius_mm: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inner_diameter_mm: Option<f64>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub outline_xy_mm: Vec<[f64; 2]>,
     #[serde(default)]
     pub role: Role,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -389,6 +392,53 @@ fn span<const N: usize>(min: [f64; N], max: [f64; N]) -> bool {
         .all(|(&a, b)| a.is_finite() && b.is_finite() && a < b)
 }
 
+fn edge_side(a: [f64; 2], b: [f64; 2], p: [f64; 2]) -> f64 {
+    (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+}
+
+fn valid_convex_outline(part: &Part) -> bool {
+    let outline = &part.outline_xy_mm;
+    if !(3..=64).contains(&outline.len()) || outline.iter().flatten().any(|v| !v.is_finite()) {
+        return false;
+    }
+    for axis in 0..2 {
+        let min = outline
+            .iter()
+            .map(|p| p[axis])
+            .fold(f64::INFINITY, f64::min);
+        let max = outline
+            .iter()
+            .map(|p| p[axis])
+            .fold(f64::NEG_INFINITY, f64::max);
+        if (min - part.min_mm[axis]).abs() > 1e-6 || (max - part.max_mm[axis]).abs() > 1e-6 {
+            return false;
+        }
+    }
+    // Each other vertex must be strictly to the left of each directed
+    // edge. This accepts a simple, counterclockwise convex outline.
+    for (i, &a) in outline.iter().enumerate() {
+        let j = (i + 1) % outline.len();
+        let b = outline[j];
+        if outline.iter().enumerate().any(|(k, &p)| {
+            let side = edge_side(a, b, p);
+            k != i && k != j && (!side.is_finite() || side <= 1e-9)
+        }) {
+            return false;
+        }
+    }
+    true
+}
+
+fn polygon_contains_bore(part: &Part, center: [f64; 2], radius: f64) -> bool {
+    part.outline_xy_mm
+        .iter()
+        .zip(part.outline_xy_mm.iter().cycle().skip(1))
+        .all(|(&a, &b)| {
+            let edge_length = (b[0] - a[0]).hypot(b[1] - a[1]);
+            edge_side(a, b, center) > radius * edge_length
+        })
+}
+
 impl Asset {
     fn validate(&self) -> Result<()> {
         let bad = |detail: &str| invalid("catalog", format!("{}: {detail}", self.id));
@@ -423,6 +473,9 @@ impl Asset {
             if !span(part.min_mm, part.max_mm) || part.name.is_empty() {
                 return Err(bad("invalid part envelope"));
             }
+            if part.shape != Shape::Polygon && !part.outline_xy_mm.is_empty() {
+                return Err(bad("only polygon parts define outline vertices"));
+            }
             let [x, y, _] = part.size();
             match part.shape {
                 Shape::RoundedRectangle => {
@@ -442,6 +495,13 @@ impl Asset {
                     }
                 }
                 Shape::Box => {}
+                Shape::Polygon => {
+                    if !valid_convex_outline(part) {
+                        return Err(bad(
+                            "polygon must be convex, counterclockwise and match its bounds",
+                        ));
+                    }
+                }
             }
             check_evidence(&part.xy)?;
             check_evidence(&part.z)?;
@@ -471,6 +531,11 @@ impl Asset {
                         && hole.center_mm[i] + radius < base.max_mm[i]
                 }) {
                     return Err(bad("through-hole leaves the base outline"));
+                }
+                if base.shape == Shape::Polygon
+                    && !polygon_contains_bore(base, hole.center_mm, radius)
+                {
+                    return Err(bad("through-hole leaves the polygon outline"));
                 }
             }
         }

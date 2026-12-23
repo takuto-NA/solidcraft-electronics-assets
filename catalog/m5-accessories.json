@@ -1,0 +1,2127 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "m5stack-unit-hex-a045",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack Unit HEX (A045)",
+      "aliases": [
+        "a045",
+        "6058",
+        "hex board",
+        "hex led",
+        "hex rgb",
+        "neopixel",
+        "sk6812",
+        "六角 led",
+        "hexボード",
+        "ネオピクセル"
+      ],
+      "title_size": "36 x 31.2 x 6.95 mm drawing",
+      "hint": "36 x 31.2 hexagonal PCB, board 1 thick, drawing overall 6.95. 37 LED packages on 5 x 4.33 staggered pitch. Rear IN +X, OUT -X, power -Y; connector offsets from drawing. Center datum, LED side +Z. Perimeter castellations have no specified fastening dimensions.",
+      "frame": "Center of the hexagonal PCB, rear PCB face Z=0, LED face +Z. X crosses the two tips, Y crosses the horizontal flats. Power input faces -Y. In this LED-side frame IN faces +X and OUT faces -X (rear view reverses X).",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/764/A045_Model_Size_sch_01.png",
+          "locator": "Official A045 Model Size orthographic drawing; 36, 31.2, 1, 6.95, pitch 5/4.33, connector offsets 4.1 and 0.4, width 12."
+        },
+        {
+          "id": "manual",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/unit/hex.pdf#page=3",
+          "locator": "M5Stack Unit HEX PDF, specification on p.2 and Model Size on p.3; A045."
+        },
+        {
+          "id": "rear-photo",
+          "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/764/A045-PCB_main-pictures_01.jpg",
+          "locator": "Manufacturer rear photo marked V1.1 with IN and OUT labels, three connectors and perimeter castellations."
+        },
+        {
+          "id": "requested",
+          "url": "https://www.switch-science.com/products/6058",
+          "locator": "User-selected Japanese retailer listing, M5STACK-A045, SKU 6058."
+        },
+        {
+          "id": "legacy",
+          "url": "https://github.com/m5stack/m5-docs/blob/master/docs/en/unit/hex.md",
+          "locator": "Earlier M5Stack A045 documentation gives a rounded 30 x 35 x 8 size."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Hexagonal PCB",
+          "shape": "polygon",
+          "min_mm": [
+            -18,
+            -15.6,
+            0
+          ],
+          "max_mm": [
+            18,
+            15.6,
+            1
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "36 tip-to-tip and 31.2 flat-to-flat; symmetric six-sided outline with half-width side vertices."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "PCB thickness 1 mm in the side view."
+          },
+          "outline_xy_mm": [
+            [
+              -18,
+              0
+            ],
+            [
+              -9,
+              -15.6
+            ],
+            [
+              9,
+              -15.6
+            ],
+            [
+              18,
+              0
+            ],
+            [
+              9,
+              15.6
+            ],
+            [
+              -9,
+              15.6
+            ]
+          ]
+        },
+        {
+          "name": "LED row 1 col 1",
+          "shape": "box",
+          "min_mm": [
+            -9.25,
+            11.24,
+            1
+          ],
+          "max_mm": [
+            -5.75,
+            14.74,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 1 col 2",
+          "shape": "box",
+          "min_mm": [
+            -4.25,
+            11.24,
+            1
+          ],
+          "max_mm": [
+            -0.75,
+            14.74,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 1 col 3",
+          "shape": "box",
+          "min_mm": [
+            0.75,
+            11.24,
+            1
+          ],
+          "max_mm": [
+            4.25,
+            14.74,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 1 col 4",
+          "shape": "box",
+          "min_mm": [
+            5.75,
+            11.24,
+            1
+          ],
+          "max_mm": [
+            9.25,
+            14.74,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 2 col 1",
+          "shape": "box",
+          "min_mm": [
+            -11.75,
+            6.91,
+            1
+          ],
+          "max_mm": [
+            -8.25,
+            10.41,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 2 col 2",
+          "shape": "box",
+          "min_mm": [
+            -6.75,
+            6.91,
+            1
+          ],
+          "max_mm": [
+            -3.25,
+            10.41,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 2 col 3",
+          "shape": "box",
+          "min_mm": [
+            -1.75,
+            6.91,
+            1
+          ],
+          "max_mm": [
+            1.75,
+            10.41,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 2 col 4",
+          "shape": "box",
+          "min_mm": [
+            3.25,
+            6.91,
+            1
+          ],
+          "max_mm": [
+            6.75,
+            10.41,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 2 col 5",
+          "shape": "box",
+          "min_mm": [
+            8.25,
+            6.91,
+            1
+          ],
+          "max_mm": [
+            11.75,
+            10.41,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 3 col 1",
+          "shape": "box",
+          "min_mm": [
+            -14.25,
+            2.58,
+            1
+          ],
+          "max_mm": [
+            -10.75,
+            6.08,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 3 col 2",
+          "shape": "box",
+          "min_mm": [
+            -9.25,
+            2.58,
+            1
+          ],
+          "max_mm": [
+            -5.75,
+            6.08,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 3 col 3",
+          "shape": "box",
+          "min_mm": [
+            -4.25,
+            2.58,
+            1
+          ],
+          "max_mm": [
+            -0.75,
+            6.08,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 3 col 4",
+          "shape": "box",
+          "min_mm": [
+            0.75,
+            2.58,
+            1
+          ],
+          "max_mm": [
+            4.25,
+            6.08,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 3 col 5",
+          "shape": "box",
+          "min_mm": [
+            5.75,
+            2.58,
+            1
+          ],
+          "max_mm": [
+            9.25,
+            6.08,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 3 col 6",
+          "shape": "box",
+          "min_mm": [
+            10.75,
+            2.58,
+            1
+          ],
+          "max_mm": [
+            14.25,
+            6.08,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 4 col 1",
+          "shape": "box",
+          "min_mm": [
+            -16.75,
+            -1.75,
+            1
+          ],
+          "max_mm": [
+            -13.25,
+            1.75,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 4 col 2",
+          "shape": "box",
+          "min_mm": [
+            -11.75,
+            -1.75,
+            1
+          ],
+          "max_mm": [
+            -8.25,
+            1.75,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 4 col 3",
+          "shape": "box",
+          "min_mm": [
+            -6.75,
+            -1.75,
+            1
+          ],
+          "max_mm": [
+            -3.25,
+            1.75,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 4 col 4",
+          "shape": "box",
+          "min_mm": [
+            -1.75,
+            -1.75,
+            1
+          ],
+          "max_mm": [
+            1.75,
+            1.75,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 4 col 5",
+          "shape": "box",
+          "min_mm": [
+            3.25,
+            -1.75,
+            1
+          ],
+          "max_mm": [
+            6.75,
+            1.75,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 4 col 6",
+          "shape": "box",
+          "min_mm": [
+            8.25,
+            -1.75,
+            1
+          ],
+          "max_mm": [
+            11.75,
+            1.75,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 4 col 7",
+          "shape": "box",
+          "min_mm": [
+            13.25,
+            -1.75,
+            1
+          ],
+          "max_mm": [
+            16.75,
+            1.75,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 5 col 1",
+          "shape": "box",
+          "min_mm": [
+            -14.25,
+            -6.08,
+            1
+          ],
+          "max_mm": [
+            -10.75,
+            -2.58,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 5 col 2",
+          "shape": "box",
+          "min_mm": [
+            -9.25,
+            -6.08,
+            1
+          ],
+          "max_mm": [
+            -5.75,
+            -2.58,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 5 col 3",
+          "shape": "box",
+          "min_mm": [
+            -4.25,
+            -6.08,
+            1
+          ],
+          "max_mm": [
+            -0.75,
+            -2.58,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 5 col 4",
+          "shape": "box",
+          "min_mm": [
+            0.75,
+            -6.08,
+            1
+          ],
+          "max_mm": [
+            4.25,
+            -2.58,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 5 col 5",
+          "shape": "box",
+          "min_mm": [
+            5.75,
+            -6.08,
+            1
+          ],
+          "max_mm": [
+            9.25,
+            -2.58,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 5 col 6",
+          "shape": "box",
+          "min_mm": [
+            10.75,
+            -6.08,
+            1
+          ],
+          "max_mm": [
+            14.25,
+            -2.58,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 6 col 1",
+          "shape": "box",
+          "min_mm": [
+            -11.75,
+            -10.41,
+            1
+          ],
+          "max_mm": [
+            -8.25,
+            -6.91,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 6 col 2",
+          "shape": "box",
+          "min_mm": [
+            -6.75,
+            -10.41,
+            1
+          ],
+          "max_mm": [
+            -3.25,
+            -6.91,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 6 col 3",
+          "shape": "box",
+          "min_mm": [
+            -1.75,
+            -10.41,
+            1
+          ],
+          "max_mm": [
+            1.75,
+            -6.91,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 6 col 4",
+          "shape": "box",
+          "min_mm": [
+            3.25,
+            -10.41,
+            1
+          ],
+          "max_mm": [
+            6.75,
+            -6.91,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 6 col 5",
+          "shape": "box",
+          "min_mm": [
+            8.25,
+            -10.41,
+            1
+          ],
+          "max_mm": [
+            11.75,
+            -6.91,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 7 col 1",
+          "shape": "box",
+          "min_mm": [
+            -9.25,
+            -14.74,
+            1
+          ],
+          "max_mm": [
+            -5.75,
+            -11.24,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 7 col 2",
+          "shape": "box",
+          "min_mm": [
+            -4.25,
+            -14.74,
+            1
+          ],
+          "max_mm": [
+            -0.75,
+            -11.24,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 7 col 3",
+          "shape": "box",
+          "min_mm": [
+            0.75,
+            -14.74,
+            1
+          ],
+          "max_mm": [
+            4.25,
+            -11.24,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "LED row 7 col 4",
+          "shape": "box",
+          "min_mm": [
+            5.75,
+            -14.74,
+            1
+          ],
+          "max_mm": [
+            9.25,
+            -11.24,
+            1.65
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Horizontal center pitch 5 and row pitch 4.33 are dimensioned; symmetric row registration and 3.5 x 3.5 package footprint from the 36 mm drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "LED projection about 0.65 above the 1 mm PCB, scaled from the side silhouette."
+          }
+        },
+        {
+          "name": "IN Grove connector",
+          "shape": "box",
+          "min_mm": [
+            6,
+            -6,
+            -5.3
+          ],
+          "max_mm": [
+            13.9,
+            6,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view face offset 4.1 from the tip is dimensioned; 12-wide package and approximately 7.9 depth. Reflected into the LED-side frame."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear connector projection about 5.3, derived from the 6.95 overall height, PCB thickness 1 and LED projection about 0.65."
+          }
+        },
+        {
+          "name": "OUT Grove connector",
+          "shape": "box",
+          "min_mm": [
+            -13.9,
+            -6,
+            -5.3
+          ],
+          "max_mm": [
+            -6,
+            6,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Mirrored side connector, 4.1 tip setback and approximately 7.9 depth in drawing."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear connector projection about 5.3, derived from the 6.95 overall height, PCB thickness 1 and LED projection about 0.65."
+          }
+        },
+        {
+          "name": "Power input connector",
+          "shape": "box",
+          "min_mm": [
+            -6,
+            -15.2,
+            -5.3
+          ],
+          "max_mm": [
+            6,
+            -7.3,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear view 12 width and 0.4 setback from the lower PCB edge are dimensioned; depth about 7.9."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Rear connector projection about 5.3, derived from the 6.95 overall height, PCB thickness 1 and LED projection about 0.65."
+          }
+        },
+        {
+          "name": "IN solder tail clearance",
+          "shape": "box",
+          "min_mm": [
+            3.5,
+            -3.8,
+            -0.45
+          ],
+          "max_mm": [
+            6,
+            3.8,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "OUT solder tail clearance",
+          "shape": "box",
+          "min_mm": [
+            -6,
+            -3.8,
+            -0.45
+          ],
+          "max_mm": [
+            -3.5,
+            3.8,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Power solder tail clearance",
+          "shape": "box",
+          "min_mm": [
+            -3.8,
+            -7.3,
+            -0.45
+          ],
+          "max_mm": [
+            3.8,
+            -4.7,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Rear passive row 1",
+          "shape": "box",
+          "min_mm": [
+            -8.1,
+            12.2,
+            -0.45
+          ],
+          "max_mm": [
+            8.1,
+            13.8,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Rear passive row 2",
+          "shape": "box",
+          "min_mm": [
+            -10.6,
+            7.8,
+            -0.45
+          ],
+          "max_mm": [
+            10.6,
+            9.5,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Rear center passives",
+          "shape": "box",
+          "min_mm": [
+            -3.5,
+            4.8,
+            -0.45
+          ],
+          "max_mm": [
+            3.5,
+            5.8,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Rear lower passives left",
+          "shape": "box",
+          "min_mm": [
+            -10.7,
+            -9.6,
+            -0.45
+          ],
+          "max_mm": [
+            -6.5,
+            -7.8,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Rear lower passives right",
+          "shape": "box",
+          "min_mm": [
+            6.5,
+            -9.6,
+            -0.45
+          ],
+          "max_mm": [
+            10.7,
+            -7.8,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Rear bottom passive left",
+          "shape": "box",
+          "min_mm": [
+            -8.1,
+            -13.9,
+            -0.45
+          ],
+          "max_mm": [
+            -6.9,
+            -12.2,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        },
+        {
+          "name": "Rear bottom passive right",
+          "shape": "box",
+          "min_mm": [
+            6.9,
+            -13.9,
+            -0.45
+          ],
+          "max_mm": [
+            8.1,
+            -12.2,
+            0
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Simplified occupied band from the rear view, calibrated to the 36 x 31.2 outline. The band includes gaps between small components."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Approximate 0.45 rear projection from the side drawing; use for clearance planning."
+          }
+        }
+      ],
+      "holes": [],
+      "ports": [
+        {
+          "name": "Grove IN (+X)",
+          "axis": "+x",
+          "plane_mm": 13.9,
+          "min_uv_mm": [
+            -6,
+            -5.3
+          ],
+          "max_uv_mm": [
+            6,
+            0
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "4.1 setback from the 36 mm tip; nominal outer connector rectangle. IN on rear-photo left, reflected to +X."
+          }
+        },
+        {
+          "name": "Grove OUT (-X)",
+          "axis": "-x",
+          "plane_mm": -13.9,
+          "min_uv_mm": [
+            -6,
+            -5.3
+          ],
+          "max_uv_mm": [
+            6,
+            0
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Symmetric rear connector, OUT on rear-photo right reflected to -X."
+          }
+        },
+        {
+          "name": "Power input Grove",
+          "axis": "-y",
+          "plane_mm": -15.2,
+          "min_uv_mm": [
+            -6,
+            -5.3
+          ],
+          "max_uv_mm": [
+            6,
+            0
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "12 width and 0.4 nominal edge setback; connector height from the side silhouette. Check assembled cable and any overhang."
+          }
+        }
+      ],
+      "pins": [],
+      "notes": [
+        "The current A045 dimensional drawing gives 36 x 31.2 x 6.95; the specification rounds height to 7.0. The older manufacturer text and retailer use different rounded dimensions. Current drawing is the geometry reference for this SKU.",
+        "The front array comprises seven rows of 4, 5, 6, 7, 6, 5 and 4 LEDs. The pitch is published; package widths and height are drawing estimates. The body names identify geometric rows and columns.",
+        "Rear connector and small component envelopes are simplified, including solder tails. The power jack's actual projection can vary; use its access volume and check the specimen.",
+        "The perimeter castellations lack stated bore and fastening dimensions. Use the board outline for edge support and measure the castellations if a mounting feature depends on them."
+      ]
+    },
+    {
+      "id": "m5stack-atomic-motion-base-a090",
+      "manufacturer": "M5Stack",
+      "name": "M5Stack Atomic Motion Base (A090)",
+      "aliases": [
+        "a090",
+        "9511",
+        "atomic motion",
+        "atom motion",
+        "motion base",
+        "atomic motor",
+        "servo driver",
+        "stm32f030",
+        "atommotion",
+        "モーションベース",
+        "モータードライバ"
+      ],
+      "title_size": "24 x 75.4 mm; ~25.6 high with cell",
+      "hint": "Original A090. 24 x 72 housing R3, 75.4 incl. switch; 10.4 ATOM seat, 15 pin tips, 20.7 empty holder. Two Ø4.85 through at (4,20)/(20,20); ATOM screw axis (12,12). Installed 16340 cell envelope ~25.6 high (photo estimate). 4 servo, 2 motor and 2 Grove side access references.",
+      "frame": "Housing lower-left when viewed from the battery and ATOM side (+Z), flat back Z=0, switch end -Y. Blue Port C / M1 is on -X; black Port B / M2 is on +X. ATOM seating area X=0..24 and Y=0..24, rear seating Z=10.4.",
+      "sources": [
+        {
+          "id": "mechanical",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-724e1d6d-a17d-43b3-b987-364bbf109ae1.jpg",
+          "locator": "Official original A090 Model Size drawing, 24, 72, 75.4, 10.4, 15, 20.7, R3, two Ø4.85 with 16 pitch and 20 from switch end."
+        },
+        {
+          "id": "product",
+          "url": "https://docs.m5stack.com/en/atom/Atomic_Motion_Base",
+          "locator": "Official A090 specifications and Atomic-Bus pin map; 16340 battery, 2.54 motor interface pitch, Port B/C assignments."
+        },
+        {
+          "id": "kit",
+          "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/static/pdf/static/en/atom/atom_motion.pdf#page=2",
+          "locator": "Official Atom Motion K053 kit manual, page 2; M2 x 8 machine screw supplied with the ATOM and base."
+        },
+        {
+          "id": "side-c",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-7bbb5a49-e7f3-4b02-bb58-3c8fff5a2000.webp",
+          "locator": "Orthographic installed-cell side photo, M1/S1/S2/Port C; used with housing length72 for calibration."
+        },
+        {
+          "id": "side-b",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-356c9358-e01b-4974-929e-31d3df17ab03.webp",
+          "locator": "Opposite installed-cell side photograph, Port B/S4/S3/M2; corroborates height and row positions."
+        },
+        {
+          "id": "back-photo",
+          "url": "https://static-cdn.m5stack.com/resource/docs/products/atom/Atomic%20Motion%20Base/img-89a360be-6ad0-493e-9ba4-902f690e37c3.webp",
+          "locator": "Flat back view confirms two through holes, central screw access and B/C colors; X reflected from battery view."
+        },
+        {
+          "id": "requested",
+          "url": "https://www.switch-science.com/products/9511",
+          "locator": "User-selected original M5STACK-A090 base only listing, SKU 9511."
+        }
+      ],
+      "parts": [
+        {
+          "name": "Main housing",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            0,
+            0
+          ],
+          "max_mm": [
+            24,
+            72,
+            10.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "24 x 72 housing, R3 plan corner radius."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "10.4 from flat back to the nominal ATOM seating surface."
+          },
+          "radius_mm": 3
+        },
+        {
+          "name": "Raised battery deck",
+          "shape": "rounded-rectangle",
+          "min_mm": [
+            0,
+            23,
+            10.4
+          ],
+          "max_mm": [
+            24,
+            72,
+            11.4
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Side outline shows a raised rear-half deck starting about 23 from switch end. R3 outline envelope."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Upper lip about 1 above the 10.4 seating plane, scaled using 24 width / 72 length."
+          },
+          "radius_mm": 3
+        },
+        {
+          "name": "Battery holder switch-side end",
+          "shape": "box",
+          "min_mm": [
+            2.7,
+            24.6,
+            11.4
+          ],
+          "max_mm": [
+            21.3,
+            28,
+            20.7
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Battery holder footprint approx X 2.7..21.3, Y 24.6..67.8. End block reaches the cell contact at Y≈28."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Holder peak 20.7 is dimensioned from flat back; lower face follows the estimated raised deck."
+          }
+        },
+        {
+          "name": "Battery holder far end",
+          "shape": "box",
+          "min_mm": [
+            2.7,
+            62.6,
+            11.4
+          ],
+          "max_mm": [
+            21.3,
+            67.8,
+            20.7
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Far end of battery holder from orthographic view and installed-cell side photo."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Holder peak 20.7 is dimensioned from flat back; lower face follows the estimated raised deck."
+          }
+        },
+        {
+          "name": "Battery holder left rail",
+          "shape": "box",
+          "min_mm": [
+            2.7,
+            28,
+            11.4
+          ],
+          "max_mm": [
+            3.8,
+            62.6,
+            14.3
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Left outer holder rail along the battery."
+          },
+          "z": {
+            "source": "side-c",
+            "basis": "photo-estimate",
+            "detail": "Rail top approx 14.3 from side photo scaled to 72 housing length (about 22 pixels above the raised deck)."
+          }
+        },
+        {
+          "name": "Battery holder right rail",
+          "shape": "box",
+          "min_mm": [
+            20.2,
+            28,
+            11.4
+          ],
+          "max_mm": [
+            21.3,
+            62.6,
+            14.3
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Right outer holder rail along the battery."
+          },
+          "z": {
+            "source": "side-c",
+            "basis": "photo-estimate",
+            "detail": "Rail top approx 14.3 from side photo scaled to 72 housing length (about 22 pixels above the raised deck)."
+          }
+        },
+        {
+          "name": "Installed 16340 cell clearance",
+          "shape": "box",
+          "min_mm": [
+            3.8,
+            28,
+            11.4
+          ],
+          "max_mm": [
+            20.2,
+            62.6,
+            25.6
+          ],
+          "xy": {
+            "source": "side-c",
+            "basis": "photo-estimate",
+            "detail": "Installed cell length about 34.6 from two side photographs scaled to 72 housing length; centered nominal 16.4 width for the 16340 cell."
+          },
+          "z": {
+            "source": "side-c",
+            "basis": "photo-estimate",
+            "detail": "About 199 pixels from base bottom to cell top over a 559-pixel housing length: 72*199/559≈25.6. Rectangular exposed-cell envelope above the deck; fills the curved corners conservatively."
+          }
+        },
+        {
+          "name": "Power switch travel envelope",
+          "shape": "box",
+          "min_mm": [
+            8.4,
+            -3.4,
+            2.6
+          ],
+          "max_mm": [
+            15.6,
+            0,
+            7.7
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "75.4 overall versus 72 housing gives 3.4 projection; 7.2 transverse range from end-view switch slot, including positions."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "End-view switch region scaled to 24 housing width, approx Z 2.6..7.7."
+          }
+        },
+        {
+          "name": "ATOM left contact 1",
+          "shape": "box",
+          "min_mm": [
+            4.06,
+            4.08,
+            10.4
+          ],
+          "max_mm": [
+            4.7,
+            4.72,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM left contact 2",
+          "shape": "box",
+          "min_mm": [
+            4.06,
+            6.62,
+            10.4
+          ],
+          "max_mm": [
+            4.7,
+            7.26,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM left contact 3",
+          "shape": "box",
+          "min_mm": [
+            4.06,
+            9.16,
+            10.4
+          ],
+          "max_mm": [
+            4.7,
+            9.8,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM left contact 4",
+          "shape": "box",
+          "min_mm": [
+            4.06,
+            11.7,
+            10.4
+          ],
+          "max_mm": [
+            4.7,
+            12.34,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM right contact 1",
+          "shape": "box",
+          "min_mm": [
+            19.3,
+            4.08,
+            10.4
+          ],
+          "max_mm": [
+            19.94,
+            4.72,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM right contact 2",
+          "shape": "box",
+          "min_mm": [
+            19.3,
+            6.62,
+            10.4
+          ],
+          "max_mm": [
+            19.94,
+            7.26,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM right contact 3",
+          "shape": "box",
+          "min_mm": [
+            19.3,
+            9.16,
+            10.4
+          ],
+          "max_mm": [
+            19.94,
+            9.8,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM right contact 4",
+          "shape": "box",
+          "min_mm": [
+            19.3,
+            11.7,
+            10.4
+          ],
+          "max_mm": [
+            19.94,
+            12.34,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        },
+        {
+          "name": "ATOM right contact 5",
+          "shape": "box",
+          "min_mm": [
+            19.3,
+            14.24,
+            10.4
+          ],
+          "max_mm": [
+            19.94,
+            14.88,
+            15
+          ],
+          "xy": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Nine male contacts in two rows; 2.54 pitch used along Y, X registration 4.38 / 19.62 and first Y≈4.4 from scaled top view. Square 0.64 contact envelope estimate."
+          },
+          "z": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "15 mm to pin tips, seating surface 10.4."
+          },
+          "role": "mating"
+        }
+      ],
+      "holes": [
+        {
+          "name": "Through fixing left",
+          "center_mm": [
+            4,
+            20
+          ],
+          "diameter_mm": 4.85,
+          "kind": "board-through",
+          "group": "Base mounting",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Ø4.85, 16 center pitch, 20 from housing end, symmetric in 24 width. Visible on both faces."
+          }
+        },
+        {
+          "name": "Through fixing right",
+          "center_mm": [
+            20,
+            20
+          ],
+          "diameter_mm": 4.85,
+          "kind": "board-through",
+          "group": "Base mounting",
+          "plane_mm": 0,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "published",
+            "detail": "Second Ø4.85 bore at 16 pitch, Y=20."
+          }
+        },
+        {
+          "name": "ATOM fixing screw axis",
+          "center_mm": [
+            12,
+            12
+          ],
+          "diameter_mm": null,
+          "kind": "reference",
+          "group": "ATOM fixing axis",
+          "plane_mm": 10.4,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Centered in 24 x 24 ATOM seating area, visible in both drawing/photo. Bore diameter and depth are unspecified."
+          }
+        }
+      ],
+      "ports": [
+        {
+          "name": "M1 DC motor",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            59,
+            2
+          ],
+          "max_uv_mm": [
+            64.5,
+            5.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Two-pin socket on the -x side; Y interval and Z height scaled from orthographic view; label from side-c."
+          }
+        },
+        {
+          "name": "S1 servo",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            48.7,
+            2
+          ],
+          "max_uv_mm": [
+            57,
+            5.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Three-pin socket interval from side view; label from side-c."
+          }
+        },
+        {
+          "name": "S2 servo",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            38.7,
+            2
+          ],
+          "max_uv_mm": [
+            46.9,
+            5.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Three-pin socket interval from side view; label from side-c."
+          }
+        },
+        {
+          "name": "Port C (blue Grove)",
+          "axis": "-x",
+          "plane_mm": 0,
+          "min_uv_mm": [
+            25.2,
+            0
+          ],
+          "max_uv_mm": [
+            35.9,
+            5.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "HY2.0-4P opening from side view. Its side and label are confirmed in side-c and the rear photo."
+          }
+        },
+        {
+          "name": "M2 DC motor",
+          "axis": "+x",
+          "plane_mm": 24,
+          "min_uv_mm": [
+            59,
+            2
+          ],
+          "max_uv_mm": [
+            64.5,
+            5.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Two-pin socket on the +x side; Y interval and Z height scaled from orthographic view; label from side-b."
+          }
+        },
+        {
+          "name": "S3 servo",
+          "axis": "+x",
+          "plane_mm": 24,
+          "min_uv_mm": [
+            48.7,
+            2
+          ],
+          "max_uv_mm": [
+            57,
+            5.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Three-pin socket interval from side view; label from side-b."
+          }
+        },
+        {
+          "name": "S4 servo",
+          "axis": "+x",
+          "plane_mm": 24,
+          "min_uv_mm": [
+            38.7,
+            2
+          ],
+          "max_uv_mm": [
+            46.9,
+            5.4
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Three-pin socket interval from side view; label from side-b."
+          }
+        },
+        {
+          "name": "Port B (black Grove)",
+          "axis": "+x",
+          "plane_mm": 24,
+          "min_uv_mm": [
+            25.2,
+            0
+          ],
+          "max_uv_mm": [
+            35.9,
+            5.5
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "HY2.0-4P opening from side view. Its side and label are confirmed in side-b and the rear photo."
+          }
+        },
+        {
+          "name": "Power switch actuation",
+          "axis": "-y",
+          "plane_mm": -3.4,
+          "min_uv_mm": [
+            8.4,
+            2.6
+          ],
+          "max_uv_mm": [
+            15.6,
+            7.7
+          ],
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Envelope for both horizontal switch positions, with outward finger/tool access from the projection."
+          }
+        },
+        {
+          "name": "Battery lift clearance",
+          "axis": "+z",
+          "plane_mm": 25.6,
+          "min_uv_mm": [
+            2.7,
+            24.6
+          ],
+          "max_uv_mm": [
+            21.3,
+            67.8
+          ],
+          "evidence": {
+            "source": "",
+            "basis": "planning-assumption",
+            "detail": "Straight upward clearance from the modeled cell top across the battery-holder footprint. Actual spring/contact release motion and hand clearance depend on installation."
+          }
+        }
+      ],
+      "pins": [
+        {
+          "name": "ATOM left contact row (4)",
+          "start_mm": [
+            4.38,
+            4.4
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 4,
+          "diameter_mm": null,
+          "plane_mm": 10.4,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Four-pin row; 2.54 spacing and six-pitch transverse registration estimated from the drawing with its 24 width; Y origin about 4.4."
+          }
+        },
+        {
+          "name": "ATOM right contact row (5)",
+          "start_mm": [
+            19.62,
+            4.4
+          ],
+          "step_mm": [
+            0,
+            2.54
+          ],
+          "count": 5,
+          "diameter_mm": null,
+          "plane_mm": 10.4,
+          "evidence": {
+            "source": "mechanical",
+            "basis": "drawing-estimate",
+            "detail": "Five-pin row, same first Y and pitch as left; right X mirrored. Contact diameters unspecified."
+          }
+        }
+      ],
+      "notes": [
+        "The manufacturer and retailer specification tables list 74 x 24 x 20.7. The mechanical drawing of original A090 gives 72 housing length, 75.4 including switch, 20.7 empty holder and 15 pin tip height; these dimensions are used.",
+        "The supplied installed 16340 cell is represented by a conservative external upper box estimated to reach Z≈25.6, using the orthographic side photos scaled to the 72 mm body. Hide/remove that body for the empty-holder configuration. Actual cell size and battery handling clearance require specimen verification.",
+        "The two Ø4.85 bores are modeled. The centered ATOM screw opening is an axis reference because bore and depth are unspecified. The K053 kit includes an M2 x 8 machine screw for fixing the ATOM. Housing socket cavities, magnets and battery contact details are simplified.",
+        "Place a compatible ATOM on the 24 x 24 seating area at Z=10.4 and align its socket pattern and port orientation to the actual unit. The modeled male contacts are mating envelopes; their fitted socket cavities are simplified.",
+        "Side access rectangles identify all motor, servo and Grove connectors. The switch envelope covers its transverse travel; battery lift access is a user-sized planning volume."
+      ]
+    }
+  ],
+  "assemblies": []
+}

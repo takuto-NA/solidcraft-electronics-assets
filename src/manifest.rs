@@ -323,7 +323,7 @@ pub fn manifest() -> Result<Value> {
             "commands":[
                 "component.activate","component.create","component.list",
                 "sketch.circle.center","sketch.constraint.fix","sketch.create","sketch.finish",
-                "sketch.point","sketch.rectangle.rounded","sketch.rectangle.two_point",
+                "sketch.line","sketch.point","sketch.rectangle.rounded","sketch.rectangle.two_point",
                 "solid.box","solid.cylinder","solid.extrude"
             ],
             "entries":entries,

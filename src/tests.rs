@@ -1,6 +1,6 @@
 #![allow(clippy::expect_used)]
 use super::*;
-use catalog::HoleKind;
+use catalog::{Evidence, Hole, HoleKind, Shape};
 use geometry::{clearance_bounds, model_plan};
 use serde_json::json;
 
@@ -64,6 +64,157 @@ fn u005_mounting_bores_and_knob_height_match_drawing() {
         plan.bounds().expect("bounds"),
         [[0.0, 0.0, 0.0], [24.0, 32.0, 22.3]]
     );
+}
+
+#[test]
+fn hex_outline_led_pitch_and_rear_access_match_the_drawing() {
+    let catalog = Catalog::embedded().expect("catalog");
+    let id = "m5stack-unit-hex-a045";
+    let asset = catalog.asset(id).expect("HEX");
+    assert_eq!(asset.parts[0].shape, Shape::Polygon);
+    assert_eq!(
+        asset.parts[0].outline_xy_mm,
+        vec![
+            [-18.0, 0.0],
+            [-9.0, -15.6],
+            [9.0, -15.6],
+            [18.0, 0.0],
+            [9.0, 15.6],
+            [-9.0, 15.6]
+        ]
+    );
+    assert!(
+        asset.holes.is_empty(),
+        "unlabelled castellations are not a mounting pattern"
+    );
+    let leds: Vec<_> = asset
+        .parts
+        .iter()
+        .filter(|p| p.name.starts_with("LED row "))
+        .collect();
+    assert_eq!(leds.len(), 37);
+    let center = |part: &catalog::Part, axis: usize| (part.min_mm[axis] + part.max_mm[axis]) / 2.0;
+    approximately(center(leds[1], 0) - center(leds[0], 0), 5.0);
+    approximately(center(leds[0], 1) - center(leds[4], 1), 4.33);
+    let selected = catalog.select(id).expect("selection");
+    let mut p = params(id);
+    let [min, max] = model_plan(&catalog, &selected, &p)
+        .expect("model")
+        .bounds()
+        .expect("bounds");
+    for (actual, expected) in min
+        .into_iter()
+        .chain(max)
+        .zip([-18.0, -15.6, -5.3, 18.0, 15.6, 1.65])
+    {
+        approximately(actual, expected);
+    }
+    p.rotation_deg = Rotation::Quarter;
+    let [min, max] = model_plan(&catalog, &selected, &p)
+        .expect("rotated model")
+        .bounds()
+        .expect("bounds");
+    for (actual, expected) in min
+        .into_iter()
+        .chain(max)
+        .zip([-15.6, -18.0, -5.3, 15.6, 18.0, 1.65])
+    {
+        approximately(actual, expected);
+    }
+    assert_eq!(asset.ports.len(), 3);
+    for (actual, expected) in clearance_bounds(&asset.ports[0], 0.0, 10.0)
+        .into_iter()
+        .flatten()
+        .zip([13.9, -6.0, -5.3, 23.9, 6.0, 0.0])
+    {
+        approximately(actual, expected);
+    }
+}
+
+#[test]
+fn invalid_polygon_outline_and_bore_are_rejected() {
+    let mut catalog = Catalog::embedded().expect("catalog");
+    let asset = catalog
+        .assets
+        .iter_mut()
+        .find(|a| a.id == "m5stack-unit-hex-a045")
+        .expect("HEX");
+    let outline = asset.parts[0].outline_xy_mm.clone();
+    asset.parts[0].outline_xy_mm.swap(1, 2);
+    assert!(catalog.validate().is_err());
+    let asset = catalog
+        .assets
+        .iter_mut()
+        .find(|a| a.id == "m5stack-unit-hex-a045")
+        .expect("HEX");
+    asset.parts[0].outline_xy_mm = outline;
+    asset.holes.push(Hole {
+        name: "Outside polygon".into(),
+        center_mm: [16.0, 12.0],
+        diameter_mm: Some(0.5),
+        kind: HoleKind::BoardThrough,
+        group: "Test".into(),
+        plane_mm: 0.0,
+        evidence: Evidence::assumption("Test bore within the bounding box but outside the outline"),
+        land_diameter_mm: None,
+    });
+    assert!(catalog.validate().is_err());
+}
+
+#[test]
+fn motion_base_mounts_pins_and_installed_cell_envelope() {
+    let catalog = Catalog::embedded().expect("catalog");
+    let id = "m5stack-atomic-motion-base-a090";
+    let asset = catalog.asset(id).expect("Motion Base");
+    let through: Vec<_> = asset
+        .holes
+        .iter()
+        .filter(|h| h.kind.is_through())
+        .map(|h| (h.center_mm, h.diameter_mm))
+        .collect();
+    assert_eq!(
+        through,
+        vec![([4.0, 20.0], Some(4.85)), ([20.0, 20.0], Some(4.85))]
+    );
+    let atom_fixing = &asset.holes[2];
+    assert_eq!(atom_fixing.center_mm, [12.0, 12.0]);
+    assert_eq!(atom_fixing.diameter_mm, None);
+    assert_eq!(atom_fixing.plane_mm, 10.4);
+    assert_eq!(asset.pins.iter().map(|row| row.count).sum::<u32>(), 9);
+    for row in &asset.pins {
+        assert_eq!(row.step_mm, [0.0, 2.54]);
+        approximately(row.plane_mm, 10.4);
+    }
+    let [min, max] = model_plan(
+        &catalog,
+        &catalog.select(id).expect("selection"),
+        &params(id),
+    )
+    .expect("model")
+    .bounds()
+    .expect("bounds");
+    for (actual, expected) in min
+        .into_iter()
+        .chain(max)
+        .zip([0.0, -3.4, 0.0, 24.0, 72.0, 25.6])
+    {
+        approximately(actual, expected);
+    }
+    let grove_c = asset
+        .ports
+        .iter()
+        .find(|p| p.name == "Port C (blue Grove)")
+        .expect("Port C");
+    assert_eq!(grove_c.axis.index(), 0);
+    assert!(!grove_c.axis.positive());
+    let clearance = clearance_bounds(grove_c, 1.0, 12.0);
+    for (actual, expected) in clearance
+        .into_iter()
+        .flatten()
+        .zip([-12.0, 24.2, -1.0, 0.0, 36.9, 6.5])
+    {
+        approximately(actual, expected);
+    }
 }
 
 #[test]
@@ -176,6 +327,23 @@ fn picker_filters_by_sku_and_by_entry_availability() {
             .expect("choices")
             .len(),
         2
+    );
+    for (sku, id) in [
+        ("6058", "m5stack-unit-hex-a045"),
+        ("9511", "m5stack-atomic-motion-base-a090"),
+    ] {
+        let reply =
+            manifest::dialog_patch("insert", &json!({"model_filter":sku})).expect("retailer SKU");
+        assert_eq!(reply["asset_id"]["choices"], json!([id]));
+    }
+    let hex_mounting =
+        manifest::dialog_patch("mounting", &json!({"model_filter":"a045"})).expect("mounting hook");
+    assert_eq!(hex_mounting["asset_id"]["choices"], json!([]));
+    let motion_pins =
+        manifest::dialog_patch("pins", &json!({"model_filter":"a090"})).expect("pin hook");
+    assert_eq!(
+        motion_pins["asset_id"]["choices"],
+        json!(["m5stack-atomic-motion-base-a090"])
     );
 }
 

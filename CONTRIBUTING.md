@@ -10,7 +10,7 @@ The catalog packs in `catalog/` are the source of truth. The Rust build embeds t
 - `board-through` holes cut the base solid and appear in mounting sketches. `component-through` cuts only a located through feature such as a fan opening. `thread-nominal`, `panel-cutout` and `reference` provide sketches; they do not add unverified blind or thread depths. A separate `group` can label a secondary mounting pattern.
 - Ports use the outward axis, plane coordinate and a transverse rectangle: X-facing ports use Y/Z, Y-facing use X/Z, Z-facing use X/Y. Set the face at the visible shell/opening, with evidence. Access volumes are user-defined straight travel envelopes.
 - Keep catalog coordinates unrotated. The selected quarter-turn is applied consistently to the model, mounting patterns, pin rows and port references at insertion. Diameter overrides affect generated mounting geometry, and each original hole's catalog evidence remains in the record.
-- Part shapes are a box, rounded rectangle, Z cylinder or Z annular ring. Reliefs are rectangular edge cuts in a base part. Use them only with existing geometry supported by evidence.
+- Part shapes are a box, rounded rectangle, Z cylinder, Z annular ring or convex polygon extruded along Z. A polygon supplies counterclockwise `outline_xy_mm` vertices matching its declared XY bounds. Reliefs are rectangular edge cuts in a base part. Use them only with existing geometry supported by evidence.
 - Fit checks are about mounting position, occupied volume and cable clearance. Avoid decoration, downloaded vendor models, copied CAD geometry, logos or drawings.
 
 ## Verification

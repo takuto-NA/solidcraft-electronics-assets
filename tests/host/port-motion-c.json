@@ -1,0 +1,32 @@
+{
+  "entry": "port-access",
+  "params": {
+    "asset_id": "m5stack-atomic-motion-base-a090",
+    "port": "Port C (blue Grove)",
+    "travel_mm": 12,
+    "margin_mm": 1
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "bounds_mm": [
+          [
+            [
+              -12,
+              24.2,
+              -1
+            ],
+            [
+              0,
+              36.9,
+              6.5
+            ]
+          ]
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

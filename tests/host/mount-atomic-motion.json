@@ -1,0 +1,47 @@
+{
+  "entry": "mounting",
+  "params": {
+    "asset_id": "m5stack-atomic-motion-base-a090",
+    "reference_target": "active"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "component": 0,
+        "hole_count": 3,
+        "generated_holes": [
+          {
+            "name": "Through fixing left",
+            "center_mm": [
+              4,
+              20,
+              0
+            ],
+            "diameter_mm": 4.85
+          },
+          {
+            "name": "Through fixing right",
+            "center_mm": [
+              20,
+              20,
+              0
+            ],
+            "diameter_mm": 4.85
+          },
+          {
+            "name": "ATOM fixing screw axis",
+            "center_mm": [
+              12,
+              12,
+              10.4
+            ],
+            "diameter_mm": null
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

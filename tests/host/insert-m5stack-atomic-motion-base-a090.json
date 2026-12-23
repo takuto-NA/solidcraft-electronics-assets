@@ -1,0 +1,33 @@
+{
+  "entry": "insert",
+  "params": {
+    "asset_id": "m5stack-atomic-motion-base-a090"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "asset_id": "m5stack-atomic-motion-base-a090",
+        "body_count": 17,
+        "port_count": 10,
+        "bounds_mm": [
+          [
+            0,
+            -3.4,
+            0
+          ],
+          [
+            24,
+            72,
+            25.6
+          ]
+        ]
+      }
+    },
+    "model": {
+      "body_count": 17,
+      "total": {
+        "volume_mm3": 28582.686657649174
+      }
+    }
+  }
+}
